@@ -20,6 +20,7 @@ function toDownloadName(file: string): string {
 }
 
 const monthlyData = [
+  { month: 'November 2026', file: '2026-11.csv', count: 14243 },
   { month: 'October 2026', file: '2026-10.csv', count: 15794 },
   { month: 'September 2026', file: '2026-09.csv', count: 15515 },
   { month: 'August 2026', file: '2026-08.csv', count: 21597 },
