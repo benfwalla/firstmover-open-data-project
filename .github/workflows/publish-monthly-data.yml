@@ -4,10 +4,6 @@ on:
   schedule:
     - cron: '17 0 1 * *'
       timezone: 'America/New_York'
-  # One-time refresh for the expanded CSV schema.
-  push:
-    branches: [main]
-    paths: ['scripts/publish-buildings.mjs']
   workflow_dispatch:
     inputs:
       buildings_only:
@@ -80,7 +76,7 @@ jobs:
 
   publish-buildings:
     needs: publish
-    if: ${{ always() && !cancelled() && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.buildings_only) }}
+    if: ${{ always() && !cancelled() && (github.event_name == 'schedule' || inputs.buildings_only) }}
     runs-on: ubuntu-latest
     env:
       TZ: America/New_York
