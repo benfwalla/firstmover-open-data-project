@@ -282,7 +282,7 @@ function LandingFooter() {
           <span className="landing-footer-copy">&copy; FirstMover 2026</span>
           <a href="https://open.firstmovernyc.com/privacy.html" className="landing-footer-link">Privacy Policy</a>
           <div className="landing-footer-right">
-            <a href="mailto:firstmovernyc@gmail.com" className="landing-footer-link">firstmovernyc@gmail.com</a>
+            <a href="mailto:support@firstmovernyc.com" className="landing-footer-link">support@firstmovernyc.com</a>
             <TrackedAppStoreLink className="landing-footer-download" label="Download" placement="footer" />
           </div>
         </div>
