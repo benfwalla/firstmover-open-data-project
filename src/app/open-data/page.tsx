@@ -162,9 +162,14 @@ export default function OpenDataPage() {
       <div className="section-header" style={{ marginBottom: '48px' }}>
         <h1 className="section-title" style={{ fontSize: '40px' }}>Open Data</h1>
         <p className="section-subtitle">Free NYC rental listing data.</p>
+        <nav aria-label="Open Data sections" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px 20px', marginTop: '16px', fontSize: '14px', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+          <a href="#monthly-listing-data">Monthly Listing Data</a>
+          <a href="#buildings">Buildings</a>
+          <a href="#rent-stabilized-buildings">Rent Stabilized Buildings</a>
+        </nav>
       </div>
 
-      <div className="tool-card">
+      <div id="monthly-listing-data" className="tool-card" style={{ scrollMarginTop: '88px' }}>
         <h3 className="tool-title">Monthly Listing Data</h3>
         <p className="tool-description" style={{ marginBottom: '12px' }}>
           Every month, we collect publicly available rental listings and publish the raw data here for anyone to use. Each row represents a listing as it first appeared on the market. Listings may be updated after their initial posting (price changes, status updates, etc.) and those changes are not reflected here.
@@ -235,7 +240,7 @@ export default function OpenDataPage() {
       </div>
 
       {buildingsUpdatedAt && (
-        <div className="tool-card" style={{ marginTop: '32px' }}>
+        <div id="buildings" className="tool-card" style={{ marginTop: '32px', scrollMarginTop: '88px' }}>
           <h3 className="tool-title">Buildings</h3>
           <p className="tool-description" style={{ marginBottom: '12px' }}>
             Building details from NYC rental listings tracked by FirstMover, including addresses, amenities, and pet policies where available. Building details reflect what we recorded and may have changed.
@@ -294,7 +299,7 @@ export default function OpenDataPage() {
         </div>
       )}
 
-      <div className="tool-card" style={{ marginTop: '32px' }}>
+      <div id="rent-stabilized-buildings" className="tool-card" style={{ marginTop: '32px', scrollMarginTop: '88px' }}>
         <h3 className="tool-title">Rent Stabilized Buildings</h3>
         <p className="tool-description" style={{ marginBottom: '12px' }}>
           The NYC Rent Guidelines Board publishes rent-stabilized building data across all five boroughs, but it lives in PDFs that are hard to work with. We cleaned and standardized the listings, made them searchable, and added latitude/longitude coordinates so anyone can map the buildings.
