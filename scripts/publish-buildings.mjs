@@ -3,19 +3,36 @@ import path from 'node:path';
 import { rootCertificates } from 'node:tls';
 import { pathToFileURL } from 'node:url';
 
-export const columns = [
+const databaseColumns = [
   'id', 'street', 'city', 'state', 'zip_code', 'latitude', 'longitude',
   'bin', 'bbl', 'year_built', 'floor_count', 'residential_unit_count',
   'building_type', 'amenities', 'doorman_types', 'parking_types',
   'shared_outdoor_spaces', 'storage_types', 'pets_cats_allowed',
   'pets_dogs_allowed', 'pets_max_dog_weight',
+  'slug', 'name', 'total_unit_count', 'building_status', 'policies',
+  'common_unit_features', 'building_class', 'building_class_description',
+  'has_abatements', 'school_district', 'created_at', 'updated_at',
 ];
+
+export const columns = [...databaseColumns, 'source_url', 'building_summary'];
 
 const publicNames = { id: 'building_id' };
 
+function toPublicRow(row) {
+  const slug = row.slug;
+  const source_url = typeof slug === 'string' && /^[a-z0-9][a-z0-9_-]*$/i.test(slug)
+    ? 'https://streeteasy.com/building/' + encodeURIComponent(slug)
+    : null;
+  const facts = [];
+  if (row.year_built > 0) facts.push('Built in ' + row.year_built);
+  if (row.floor_count > 0) facts.push(row.floor_count + (row.floor_count === 1 ? ' floor' : ' floors'));
+  if (row.residential_unit_count > 0) facts.push(row.residential_unit_count + (row.residential_unit_count === 1 ? ' residential unit' : ' residential units'));
+  return { ...row, source_url, building_summary: facts.length ? facts.join('; ') + '.' : null };
+}
+
 function csvCell(value) {
   if (value == null) return '';
-  let text = Array.isArray(value) ? JSON.stringify(value) : String(value);
+  let text = Array.isArray(value) ? JSON.stringify(value) : value instanceof Date ? value.toISOString() : String(value);
   if (typeof value === 'string' && (/^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(text) || /^[\t\r\n]/.test(text))) {
     text = "'" + text;
   }
@@ -25,7 +42,7 @@ function csvCell(value) {
 export function buildBuildingsCsv(rows) {
   if (rows.length === 0) throw new Error('Refusing to replace the Buildings CSV with an empty export.');
   const header = columns.map((name) => publicNames[name] ?? name).join(',');
-  return [header, ...rows.map((row) => columns.map((name) => csvCell(row[name])).join(','))].join('\n') + '\n';
+  return [header, ...rows.map(toPublicRow).map((row) => columns.map((name) => csvCell(row[name])).join(','))].join('\n') + '\n';
 }
 
 async function main() {
@@ -49,7 +66,7 @@ async function main() {
   await client.connect();
   let rows;
   try {
-    ({ rows } = await client.query('SELECT ' + columns.join(', ') + ' FROM firstmover_exports.buildings ORDER BY id'));
+    ({ rows } = await client.query('SELECT ' + databaseColumns.join(', ') + ' FROM firstmover_exports.buildings ORDER BY id'));
   } finally {
     await client.end();
   }
