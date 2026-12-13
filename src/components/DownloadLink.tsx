@@ -7,6 +7,7 @@ export default function DownloadLink({ href, filename }: { href: string; filenam
   return (
     <a
       href={href}
+      aria-label={`Download ${filename}`}
       onClick={(e) => {
         e.preventDefault();
         fetch(href)

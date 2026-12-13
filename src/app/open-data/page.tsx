@@ -2,6 +2,7 @@ import DownloadLink from '@/components/DownloadLink';
 import DownloadAllButton from '@/components/DownloadAllButton';
 
 import type { Metadata } from 'next';
+import buildingsMetadata from './buildings-metadata.json';
 
 export const metadata: Metadata = {
   title: 'Open Data · FirstMover Open Data Project',
@@ -11,6 +12,10 @@ export const metadata: Metadata = {
 };
 
 const DATA_BASE = 'https://raw.githubusercontent.com/benfwalla/firstmover-open-data-project/main/public/data';
+
+const BUILDINGS_DATE = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York',
+});
 
 const MONTH_ABBRS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -82,6 +87,7 @@ const COLUMNS = [
 ];
 
 export default function OpenDataPage() {
+  const buildingsUpdatedAt: string | null = buildingsMetadata.lastUpdated;
   const datasetJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -189,6 +195,40 @@ export default function OpenDataPage() {
           </div>
         </details>
       </div>
+
+      {buildingsUpdatedAt && (
+        <div className="tool-card" style={{ marginTop: '32px' }}>
+          <h3 className="tool-title">Buildings</h3>
+          <p className="tool-description" style={{ marginBottom: '12px' }}>
+            Building details from NYC rental listings tracked by FirstMover, including addresses, amenities, and pet policies where available. Building details reflect what we recorded and may have changed.
+          </p>
+          <p className="tool-description" style={{ marginBottom: '20px' }}>
+            Last updated: <time dateTime={buildingsUpdatedAt}>{BUILDINGS_DATE.format(new Date(buildingsUpdatedAt))}</time>
+          </p>
+          <div className="table-wrapper">
+            <table className="data-table" style={{ fontSize: '14px' }}>
+              <thead>
+                <tr>
+                  <th>Dataset</th>
+                  <th style={{ textAlign: 'right' }}>Buildings</th>
+                  <th style={{ textAlign: 'right' }}>CSV</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={{ fontWeight: 500 }}>Latest Buildings CSV</td>
+                  <td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+                    {buildingsMetadata.rowCount.toLocaleString('en-US')}
+                  </td>
+                  <td style={{ textAlign: 'right' }}>
+                    <DownloadLink href={`${DATA_BASE}/buildings.csv?updated=${encodeURIComponent(buildingsUpdatedAt)}`} filename="nyc-rental-buildings.csv" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       <div className="tool-card" style={{ marginTop: '32px' }}>
         <h3 className="tool-title">Rent Stabilized Buildings</h3>
