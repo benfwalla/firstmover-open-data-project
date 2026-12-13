@@ -1,4 +1,5 @@
 import { Eye, Lightning, CheckCircle, BellRinging, MagnifyingGlass, PaperPlaneTilt } from '@phosphor-icons/react/ssr';
+import { LiveClock } from '@/components/landing/LiveClock';
 import { NotificationForecaster } from '@/components/landing/NotificationForecaster';
 import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
 
@@ -62,7 +63,7 @@ function HeroSection() {
       <div className="landing-hero-content">
         <div className="landing-hero-text-group">
           <div className="landing-hero-clock">
-            NYC rentals <span aria-hidden="true">&bull;</span> Listings move fast
+            <LiveClock />
           </div>
 
           <h1 className="landing-hero-headline">
