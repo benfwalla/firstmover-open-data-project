@@ -1,0 +1,260 @@
+{
+  "topNeighborhoods": [
+    {
+      "area_name": "Bushwick",
+      "listing_count": "492",
+      "median_rent": 3595
+    },
+    {
+      "area_name": "Astoria",
+      "listing_count": "488",
+      "median_rent": 3312.5
+    },
+    {
+      "area_name": "Flatbush",
+      "listing_count": "461",
+      "median_rent": 2995
+    },
+    {
+      "area_name": "Williamsburg",
+      "listing_count": "424",
+      "median_rent": 4750
+    },
+    {
+      "area_name": "Crown Heights",
+      "listing_count": "404",
+      "median_rent": 3800
+    },
+    {
+      "area_name": "Hell's Kitchen",
+      "listing_count": "349",
+      "median_rent": 4837
+    },
+    {
+      "area_name": "Upper West Side",
+      "listing_count": "327",
+      "median_rent": 4600
+    },
+    {
+      "area_name": "Yorkville",
+      "listing_count": "281",
+      "median_rent": 4380
+    },
+    {
+      "area_name": "Lenox Hill",
+      "listing_count": "278",
+      "median_rent": 4500
+    },
+    {
+      "area_name": "Stuyvesant Heights",
+      "listing_count": "274",
+      "median_rent": 3371.5
+    },
+    {
+      "area_name": "Financial District",
+      "listing_count": "251",
+      "median_rent": 4950
+    },
+    {
+      "area_name": "East Village",
+      "listing_count": "230",
+      "median_rent": 4995
+    },
+    {
+      "area_name": "Hunters Point",
+      "listing_count": "218",
+      "median_rent": 4695
+    },
+    {
+      "area_name": "Mott Haven",
+      "listing_count": "212",
+      "median_rent": 3220
+    },
+    {
+      "area_name": "Bedford-Stuyvesant",
+      "listing_count": "210",
+      "median_rent": 3548
+    },
+    {
+      "area_name": "Downtown Brooklyn",
+      "listing_count": "203",
+      "median_rent": 4862
+    },
+    {
+      "area_name": "Park Slope",
+      "listing_count": "189",
+      "median_rent": 4450
+    },
+    {
+      "area_name": "Murray Hill",
+      "listing_count": "185",
+      "median_rent": 4500
+    },
+    {
+      "area_name": "Chelsea",
+      "listing_count": "176",
+      "median_rent": 5292.5
+    },
+    {
+      "area_name": "Greenpoint",
+      "listing_count": "175",
+      "median_rent": 4689
+    }
+  ],
+  "neighborhoodChanges": [
+    {
+      "area_name": "Astoria",
+      "curr_median": 3312.5,
+      "prev_median": 3499,
+      "price_change": -186.5,
+      "pct_change": -5
+    },
+    {
+      "area_name": "Bedford-Stuyvesant",
+      "curr_median": 3548,
+      "prev_median": 3850,
+      "price_change": -302,
+      "pct_change": -8
+    },
+    {
+      "area_name": "Bushwick",
+      "curr_median": 3595,
+      "prev_median": 3650,
+      "price_change": -55,
+      "pct_change": -2
+    },
+    {
+      "area_name": "Chelsea",
+      "curr_median": 5292.5,
+      "prev_median": 5500,
+      "price_change": -207.5,
+      "pct_change": -4
+    },
+    {
+      "area_name": "Crown Heights",
+      "curr_median": 3800,
+      "prev_median": 3862.5,
+      "price_change": -62.5,
+      "pct_change": -2
+    },
+    {
+      "area_name": "Downtown Brooklyn",
+      "curr_median": 4862,
+      "prev_median": 4999,
+      "price_change": -137,
+      "pct_change": -3
+    },
+    {
+      "area_name": "East Village",
+      "curr_median": 4995,
+      "prev_median": 4950,
+      "price_change": 45,
+      "pct_change": 1
+    },
+    {
+      "area_name": "Financial District",
+      "curr_median": 4950,
+      "prev_median": 4995,
+      "price_change": -45,
+      "pct_change": -1
+    },
+    {
+      "area_name": "Flatbush",
+      "curr_median": 2995,
+      "prev_median": 2999,
+      "price_change": -4,
+      "pct_change": 0
+    },
+    {
+      "area_name": "Greenpoint",
+      "curr_median": 4689,
+      "prev_median": 4635,
+      "price_change": 54,
+      "pct_change": 1
+    },
+    {
+      "area_name": "Hell's Kitchen",
+      "curr_median": 4837,
+      "prev_median": 4995,
+      "price_change": -158,
+      "pct_change": -3
+    },
+    {
+      "area_name": "Hunters Point",
+      "curr_median": 4695,
+      "prev_median": 4500,
+      "price_change": 195,
+      "pct_change": 4
+    },
+    {
+      "area_name": "Lenox Hill",
+      "curr_median": 4500,
+      "prev_median": 4900,
+      "price_change": -400,
+      "pct_change": -8
+    },
+    {
+      "area_name": "Mott Haven",
+      "curr_median": 3220,
+      "prev_median": 3020,
+      "price_change": 200,
+      "pct_change": 7
+    },
+    {
+      "area_name": "Murray Hill",
+      "curr_median": 4500,
+      "prev_median": 4867,
+      "price_change": -367,
+      "pct_change": -8
+    },
+    {
+      "area_name": "Park Slope",
+      "curr_median": 4450,
+      "prev_median": 4600,
+      "price_change": -150,
+      "pct_change": -3
+    },
+    {
+      "area_name": "Stuyvesant Heights",
+      "curr_median": 3371.5,
+      "prev_median": 3450,
+      "price_change": -78.5,
+      "pct_change": -2
+    },
+    {
+      "area_name": "Upper West Side",
+      "curr_median": 4600,
+      "prev_median": 4511,
+      "price_change": 89,
+      "pct_change": 2
+    },
+    {
+      "area_name": "Williamsburg",
+      "curr_median": 4750,
+      "prev_median": 5133.5,
+      "price_change": -383.5,
+      "pct_change": -7
+    },
+    {
+      "area_name": "Yorkville",
+      "curr_median": 4380,
+      "prev_median": 4500,
+      "price_change": -120,
+      "pct_change": -3
+    }
+  ],
+  "monthlyTrends": [
+    {
+      "month": "2026-10-01T00:00:00.000Z",
+      "listing_count": "13812",
+      "median_rent": 3900
+    },
+    {
+      "month": "2026-11-01T00:00:00.000Z",
+      "listing_count": "12439",
+      "median_rent": 3800
+    }
+  ],
+  "monthlyTrendsWithBedrooms": {},
+  "geoData": []
+}
