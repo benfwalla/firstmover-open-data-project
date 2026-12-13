@@ -29,7 +29,14 @@ export async function generateMetadata({ params }: ReportPageProps) {
     title: `${post.frontmatter.title} · FirstMover Open Data Project`,
     description: post.frontmatter.description,
     alternates: { canonical: `/reports/${slug}` },
-    openGraph: { url: `/reports/${slug}`, type: 'article' },
+    openGraph: {
+      url: `/reports/${slug}`,
+      type: 'article',
+      ...(post.frontmatter.ogImage ? { images: [{ url: post.frontmatter.ogImage, width: 1200, height: 630 }] } : {}),
+    },
+    ...(post.frontmatter.ogImage ? {
+      twitter: { card: 'summary_large_image', images: [post.frontmatter.ogImage] },
+    } : {}),
   };
 }
 
@@ -86,7 +93,7 @@ export default async function ReportPage({ params }: ReportPageProps) {
     description: post.frontmatter.description,
     datePublished: post.frontmatter.date,
     dateModified: post.frontmatter.date,
-    image: 'https://www.firstmovernyc.com/og-image.png',
+    image: new URL(post.frontmatter.ogImage || '/og-image.png', 'https://www.firstmovernyc.com').href,
     author: {
       '@type': 'Organization',
       name: 'FirstMover',
