@@ -49,7 +49,7 @@ async function main() {
   await client.connect();
   let rows;
   try {
-    ({ rows } = await client.query('SELECT ' + columns.join(', ') + ' FROM public.buildings ORDER BY id'));
+    ({ rows } = await client.query('SELECT ' + columns.join(', ') + ' FROM firstmover_exports.buildings ORDER BY id'));
   } finally {
     await client.end();
   }
