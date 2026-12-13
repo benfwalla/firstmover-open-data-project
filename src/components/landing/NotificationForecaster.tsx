@@ -3,6 +3,8 @@
 import { FormEvent, KeyboardEvent, useMemo, useState } from 'react';
 import { Check, MagnifyingGlass, X } from '@phosphor-icons/react';
 import neighborhoodData from '@/data/forecaster-neighborhoods.json';
+import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
+import { trackEvent } from '@/lib/analytics';
 
 type Neighborhood = {
   id: number;
@@ -54,7 +56,7 @@ function bathroomLabel(value: number) {
   return `${value}+`;
 }
 
-export function NotificationForecaster() {
+export function NotificationForecaster({ showAppStoreLink = false }: { showAppStoreLink?: boolean } = {}) {
   const [selectedIds, setSelectedIds] = useState<number[]>(DEFAULT_IDS);
   const [query, setQuery] = useState('');
   const [minPrice, setMinPrice] = useState('2500');
@@ -183,6 +185,11 @@ export function NotificationForecaster() {
 
       setAverage(payload.averageListingsPerDay);
       setHasForecast(true);
+      try {
+        trackEvent('forecast_result_viewed', { tool: 'notification_forecaster' });
+      } catch {
+        // Analytics should never interfere with showing the result.
+      }
     } catch (forecastError) {
       setError(
         forecastError instanceof Error
@@ -362,13 +369,20 @@ export function NotificationForecaster() {
             <>
               <div className="forecaster-result-number">{average.toFixed(1)}</div>
               <div className="forecaster-result-copy">
-                <strong>{average === 1 ? 'matching listing' : 'matching listings'} per day</strong>
-                <span>Based on FirstMover listings from the last 14 days.</span>
+                <strong>{average === 1 ? 'matching listing' : 'matching listings'} on days with matches</strong>
+                <span>Based on the last 14 days. Days without matches are not included in this average.</span>
               </div>
             </>
           )
         )}
       </div>
+
+      {showAppStoreLink && hasForecast && average !== null && (
+        <div style={{ padding: '20px 24px' }}>
+          <p style={{ marginBottom: '12px' }}>Want to know when the next match comes up?</p>
+          <TrackedAppStoreLink className="cta-button" placement="forecaster" label="Get FirstMover alerts" />
+        </div>
+      )}
     </div>
   );
 }
