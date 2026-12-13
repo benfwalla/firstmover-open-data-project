@@ -86,6 +86,44 @@ const COLUMNS = [
   { name: 'url', desc: 'Full StreetEasy listing URL' },
 ];
 
+const BUILDING_COLUMNS = [
+  { name: "building_id", desc: "StreetEasy’s identifier for the building." },
+  { name: "street", desc: "Street address as recorded by the source." },
+  { name: "city", desc: "City or locality in the address." },
+  { name: "state", desc: "State abbreviation in the address." },
+  { name: "zip_code", desc: "Postal ZIP code. Read as text to preserve leading zeros." },
+  { name: "latitude", desc: "Latitude of the building’s reported center, in decimal degrees." },
+  { name: "longitude", desc: "Longitude of the building’s reported center, in decimal degrees." },
+  { name: "bin", desc: "NYC Building Identification Number. Identifies a building." },
+  { name: "bbl", desc: "NYC Borough-Block-Lot number. Identifies a tax lot, which may contain multiple buildings." },
+  { name: "year_built", desc: "Original construction year as recorded by the source." },
+  { name: "floor_count", desc: "Number of floors in the building." },
+  { name: "residential_unit_count", desc: "Number of residential units in the building." },
+  { name: "building_type", desc: "Building type as categorized by the source." },
+  { name: "amenities", desc: "Building amenities, encoded as a JSON array." },
+  { name: "doorman_types", desc: "Recorded doorman or lobby staffing types, as a JSON array." },
+  { name: "parking_types", desc: "Recorded parking options, as a JSON array." },
+  { name: "shared_outdoor_spaces", desc: "Recorded shared outdoor space types, as a JSON array." },
+  { name: "storage_types", desc: "Recorded storage options, as a JSON array." },
+  { name: "pets_cats_allowed", desc: "Whether cats are allowed. A blank means unknown, not no." },
+  { name: "pets_dogs_allowed", desc: "Whether dogs are allowed. A blank means unknown, not no." },
+  { name: "pets_max_dog_weight", desc: "Maximum dog weight reported by the source, if recorded." },
+  { name: "slug", desc: "StreetEasy building page identifier used in the URL." },
+  { name: "name", desc: "Building name, when one is recorded." },
+  { name: "total_unit_count", desc: "Total units reported for the building, not just residential units." },
+  { name: "building_status", desc: "Building status as recorded by the source." },
+  { name: "policies", desc: "Recorded building policy categories, as a JSON array." },
+  { name: "common_unit_features", desc: "Features reported across rental units in the building, as a JSON array. Not a guarantee for any particular unit." },
+  { name: "building_class", desc: "NYC building class code as reported by the source." },
+  { name: "building_class_description", desc: "Label for the reported NYC building class code." },
+  { name: "has_abatements", desc: "Abatement flag as recorded by FirstMover. Not an official eligibility determination." },
+  { name: "school_district", desc: "NYC school district number as reported by the source." },
+  { name: "created_at", desc: "When FirstMover created this building record, in UTC." },
+  { name: "updated_at", desc: "The update timestamp on the FirstMover record, in UTC. Not the CSV export time." },
+  { name: "source_url", desc: "Link to the StreetEasy building page, where available." },
+  { name: "building_summary", desc: "Short FirstMover-generated summary based on recorded year built, floor count, and residential unit count." },
+];
+
 export default function OpenDataPage() {
   const buildingsUpdatedAt: string | null = buildingsMetadata.lastUpdated;
   const datasetJsonLd = {
@@ -227,6 +265,32 @@ export default function OpenDataPage() {
               </tbody>
             </table>
           </div>
+          <details style={{ marginTop: '24px' }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '15px', color: 'var(--text)', padding: '8px 0' }}>
+              Column Reference ({BUILDING_COLUMNS.length} columns)
+            </summary>
+            <p className="tool-description" style={{ margin: '8px 0' }}>
+              Blank fields mean no value was recorded. An empty list means no entries were recorded, not necessarily that none exist.
+            </p>
+            <div className="table-wrapper" style={{ marginTop: '12px' }}>
+              <table className="data-table" style={{ fontSize: '13px' }}>
+                <thead>
+                  <tr>
+                    <th style={{ width: '120px', minWidth: '100px' }}>Column</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {BUILDING_COLUMNS.map((col) => (
+                    <tr key={col.name}>
+                      <td><code style={{ fontSize: '11px', background: '#f5f5f5', padding: '2px 5px', borderRadius: '4px' }}>{col.name}</code></td>
+                      <td style={{ color: '#666' }}>{col.desc}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
         </div>
       )}
 
