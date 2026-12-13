@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/tools/find-your-neighborhood`, lastModified: new Date() },
     { url: `${baseUrl}/tools/guess-the-rent`, lastModified: new Date() },
     { url: `${baseUrl}/tools/rent-check`, lastModified: new Date() },
+    { url: `${baseUrl}/tools/notification-forecast`, lastModified: new Date() },
   ];
 
   const blogPosts = getPostsByType('blog').map((post) => ({

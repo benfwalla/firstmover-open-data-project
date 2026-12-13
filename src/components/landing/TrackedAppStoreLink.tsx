@@ -8,7 +8,7 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id6740444528';
 type TrackedAppStoreLinkProps = {
   className: string;
   label: string;
-  placement: 'navigation' | 'hero' | 'footer';
+  placement: 'navigation' | 'hero' | 'footer' | 'forecaster';
   iconSize?: number;
 };
 
