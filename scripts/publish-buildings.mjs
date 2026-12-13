@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { rootCertificates } from 'node:tls';
 import { pathToFileURL } from 'node:url';
 
 export const columns = [
@@ -38,7 +39,10 @@ async function main() {
     database: process.env.SUPABASE_DB || 'postgres',
     user: process.env.SUPABASE_USER,
     password: process.env.SUPABASE_PASSWORD,
-    ssl: { rejectUnauthorized: true },
+    ssl: {
+      rejectUnauthorized: true,
+      ca: [...rootCertificates, fs.readFileSync(new URL('./certs/supabase-prod-ca-2021.crt', import.meta.url), 'utf8')],
+    },
     connectionTimeoutMillis: 15000,
     query_timeout: 60000,
   });
