@@ -50,7 +50,7 @@ const monthlyData = [
 ];
 
 const COLUMNS = [
-  { name: 'created_at_utc', desc: 'When the listing first appeared on the market (UTC)' },
+  { name: 'created_at_utc', desc: 'When FirstMover first recorded the listing (UTC), not the original posting time' },
   { name: 'available_date', desc: 'Move-in date' },
   { name: 'id', desc: 'Unique listing identifier' },
   { name: 'street', desc: 'Street address' },
@@ -126,11 +126,27 @@ const BUILDING_COLUMNS = [
 
 export default function OpenDataPage() {
   const buildingsUpdatedAt: string | null = buildingsMetadata.lastUpdated;
+  const coverageNotes = monthlyData.flatMap((d) => {
+    const note = d.note;
+    return note ? [`${toDownloadName(d.file)}: ${note}`] : [];
+  });
+  const readmeText = [
+    'FirstMover monthly rental listing data',
+    '',
+    'created_at_utc: When FirstMover first recorded the listing (UTC), not the original posting time.',
+    'Files are grouped by UTC month of capture. They contain recorded listings, not a complete census of the rental market.',
+    '',
+    'Known collection gaps:',
+    ...coverageNotes,
+    '',
+    'Column reference and current coverage notes: https://www.firstmovernyc.com/open-data#monthly-listing-data',
+    '',
+  ].join('\\n');
   const datasetJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: 'NYC Rental Listing Data',
-    description: 'Monthly dataset of every NYC rental listing. 34 columns including price, neighborhood, bedrooms, square footage, and more. Updated monthly.',
+    description: 'Monthly CSVs of rental listings FirstMover recorded. Files are grouped by UTC month of capture, not original posting date. 34 columns including asking rent, neighborhood, bedrooms, and square footage.',
     url: 'https://www.firstmovernyc.com/open-data',
     license: 'https://creativecommons.org/publicdomain/zero/1.0/',
     creator: {
@@ -150,6 +166,7 @@ export default function OpenDataPage() {
       contentUrl: `https://raw.githubusercontent.com/benfwalla/firstmover-open-data-project/main/public/data/${d.file}`,
       encodingFormat: 'text/csv',
       name: d.month,
+      description: d.note,
     })),
   };
 
@@ -172,7 +189,7 @@ export default function OpenDataPage() {
       <div id="monthly-listing-data" className="tool-card" style={{ scrollMarginTop: '88px' }}>
         <h3 className="tool-title">Monthly Listing Data</h3>
         <p className="tool-description" style={{ marginBottom: '12px' }}>
-          Every month, we collect publicly available rental listings and publish the raw data here for anyone to use. Each row represents a listing as it first appeared on the market. Listings may be updated after their initial posting (price changes, status updates, etc.) and those changes are not reflected here.
+          Every month, we publish the rental listings FirstMover recorded for anyone to use. Each row reflects the listing as FirstMover first recorded it. Files are grouped by UTC month of capture, not original posting date. Subsequent changes, such as price or status updates, are not reflected here.
         </p>
         <p className="tool-description" style={{ marginBottom: '12px' }}>
           Each CSV contains 34 columns, referenced below. No copyrighted content like descriptions is reproduced. This project is not affiliated with or endorsed by StreetEasy or Zillow Group.
@@ -182,7 +199,7 @@ export default function OpenDataPage() {
         </p>
 
         <div style={{ marginBottom: '20px', textAlign: 'right' }}>
-          <DownloadAllButton files={monthlyData.map((d) => ({ url: `${DATA_BASE}/${d.file}`, downloadName: toDownloadName(d.file) }))} />
+          <DownloadAllButton files={monthlyData.map((d) => ({ url: `${DATA_BASE}/${d.file}`, downloadName: toDownloadName(d.file) }))} readmeText={readmeText} />
         </div>
 
         <div className="table-wrapper">

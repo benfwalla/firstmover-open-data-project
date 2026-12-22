@@ -40,6 +40,8 @@ bun dev
 
 The `Publish monthly open data` GitHub Actions workflow generates and publishes the previous completed UTC month at 12:17 AM America/New_York time on the 1st of each month. The workflow updates the CSV and the Open Data table, commits changes to `main`, and lets the existing Vercel integration deploy them.
 
+For field definitions and known collection gaps, see the [public data README](public/data/README.md) and [Open Data page](https://www.firstmovernyc.com/open-data#monthly-listing-data).
+
 The dataset uses UTC calendar-month boundaries because `listings.created_at` is a PostgreSQL `timestamptz` column and the public CSV documents it as `created_at_utc`. StreetEasy open-house fields are stored as timezone-naive New York local timestamps, so the generator explicitly interprets them in `America/New_York` before exporting their UTC values.
 
 To publish or reconcile a completed month manually:
