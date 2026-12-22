@@ -5,7 +5,7 @@ import { DownloadSimple } from '@phosphor-icons/react';
 import JSZip from 'jszip';
 import { triggerBlobDownload } from '@/lib/utils';
 
-export default function DownloadAllButton({ files }: { files: { url: string; downloadName: string }[] }) {
+export default function DownloadAllButton({ files, readmeText }: { files: { url: string; downloadName: string }[]; readmeText: string }) {
   const [progress, setProgress] = useState<number | null>(null);
 
   async function handleDownload() {
@@ -22,6 +22,7 @@ export default function DownloadAllButton({ files }: { files: { url: string; dow
         setProgress(Math.round(((i + 1) / files.length) * 100));
       }
 
+      zip.file('README.txt', readmeText);
       const zipBlob = await zip.generateAsync({ type: 'blob' });
       triggerBlobDownload(zipBlob, 'firstmover-nyc-rental-listings.zip');
     } catch (err) {
