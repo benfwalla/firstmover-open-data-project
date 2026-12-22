@@ -49,10 +49,6 @@ const monthlyData = [
   { month: 'February 2025', file: '2025-02.csv', count: 12387 },
 ];
 
-const monthlyCoverage: Partial<Record<string, string>> = {
-  '2026-12.csv': 'Collection was interrupted Dec 15–17. This file contains listings FirstMover recorded and does not count all listings posted that month.',
-};
-
 const COLUMNS = [
   { name: 'created_at_utc', desc: 'When FirstMover first recorded the listing (UTC), not the original posting time' },
   { name: 'available_date', desc: 'Move-in date' },
@@ -131,7 +127,7 @@ const BUILDING_COLUMNS = [
 export default function OpenDataPage() {
   const buildingsUpdatedAt: string | null = buildingsMetadata.lastUpdated;
   const coverageNotes = monthlyData.flatMap((d) => {
-    const note = monthlyCoverage[d.file] ?? d.note;
+    const note = d.note;
     return note ? [`${toDownloadName(d.file)}: ${note}`] : [];
   });
   const readmeText = [
@@ -170,7 +166,7 @@ export default function OpenDataPage() {
       contentUrl: `https://raw.githubusercontent.com/benfwalla/firstmover-open-data-project/main/public/data/${d.file}`,
       encodingFormat: 'text/csv',
       name: d.month,
-      description: monthlyCoverage[d.file] ?? d.note,
+      description: d.note,
     })),
   };
 
@@ -220,7 +216,7 @@ export default function OpenDataPage() {
                 <tr key={d.file}>
                   <td style={{ fontWeight: 500 }}>
                     {d.month}
-                    {(monthlyCoverage[d.file] ?? d.note) && <span style={{ fontSize: '12px', color: '#999', marginLeft: '8px' }}>*{monthlyCoverage[d.file] ?? d.note}</span>}
+                    {d.note && <span style={{ fontSize: '12px', color: '#999', marginLeft: '8px' }}>*{d.note}</span>}
                   </td>
                   <td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{d.count.toLocaleString()}</td>
                   <td style={{ textAlign: 'right' }}>
