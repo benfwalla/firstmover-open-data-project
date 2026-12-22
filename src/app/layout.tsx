@@ -1,20 +1,8 @@
 import type { Metadata } from "next";
-import { Figtree, Inter } from "next/font/google";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { FixedNavbar } from '@/components/FixedNavbar';
+import "./fonts.css";
 import "./globals.css";
-
-const figtree = Figtree({
-  subsets: ["latin"],
-  variable: "--font-figtree",
-  weight: ["400", "500", "600", "700"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.firstmovernyc.com'),
@@ -65,7 +53,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${figtree.variable} ${inter.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         <script
           type="application/ld+json"
