@@ -3384,20 +3384,58 @@ body:has(.landing-page) { background: var(--bg); }
   .forecaster-tradeoff-row { gap: 8px; padding: 10px; }
 }
 
-/* Keep the homepage forecast short; full comparisons live on the dedicated tool. */
+/* Compact homepage result: keep the estimate visually integrated with the form. */
+.forecaster-card-compact .forecaster-form {
+  padding-bottom: 14px;
+}
+.forecaster-compact-result {
+  margin: 0 24px;
+  padding: 12px 16px;
+  background: #f2f6ff;
+  border: 1px solid #e1e9fb;
+  border-radius: 12px;
+}
+.forecaster-compact-metric {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  color: var(--text);
+}
+.forecaster-compact-metric strong {
+  font: 650 42px/1.05 var(--font-heading);
+  letter-spacing: -0.055em;
+  color: #0043cb;
+}
+.forecaster-compact-metric span {
+  font: 650 13px/1.3 var(--font-heading);
+}
+.forecaster-compact-result p {
+  margin-top: 5px;
+  color: #53647d;
+  font: 500 12px/1.5 var(--font-body);
+}
 .forecaster-compact-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  padding: 16px 24px;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 2px 24px 10px;
 }
-.forecaster-compact-footer > a:not(.cta-button) {
+.forecaster-compact-footer > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
   font: 600 13px/1.4 var(--font-body);
-  color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none;
 }
+.forecaster-compact-alerts { color: #0043cb; }
+.forecaster-compact-compare { color: #5a6473; }
+.forecaster-compact-footer > a:hover { text-decoration: underline; }
 @media (max-width: 560px) {
-  .forecaster-compact-footer { padding: 16px 18px; }
+  .forecaster-compact-result { margin: 0 18px; padding: 12px; }
+  .forecaster-compact-metric strong { font-size: 38px; }
+  .forecaster-compact-footer { padding: 2px 18px 8px; }
 }

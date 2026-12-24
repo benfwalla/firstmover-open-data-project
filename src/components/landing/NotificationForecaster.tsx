@@ -267,7 +267,7 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
   const matchLabel = (count: number) => count === 1 ? 'listing' : 'listings';
 
   return (
-    <div className="forecaster-card">
+    <div className={`forecaster-card${compact ? " forecaster-card-compact" : ""}`}>
       <div className="forecaster-card-header">
         <h3>Notification forecaster</h3>
         <button className="forecaster-reset" type="button" disabled={loading || comparing} onClick={reset}>
@@ -425,31 +425,35 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
         </fieldset>
       </form>
 
-      <div className={`forecaster-result ${hasForecast ? 'visible' : ''}`} aria-live="polite">
-        {hasForecast && result && (
-          <>
-            <div className="forecaster-result-number">{compact ? formatCalendarDayAverage(result.total, result.days) : result.total.toLocaleString('en-US')}</div>
-            <div className="forecaster-result-copy">
-              {compact ? (
-                <>
-                  <strong>Average matching listings per day</strong>
-                  <span>{result.total.toLocaleString('en-US')} {result.total === 1 ? 'match' : 'matches'} in the last {result.days} days</span>
-                  <span>NYC listings tend to slow on weekends.</span>
-                </>
-              ) : (
-                <>
-                  <strong>matching {matchLabel(result.total)} recorded</strong>
-                  <span>Across {result.matchingDays} of {result.days} days · {dateLabel(result.startDate)}–{dateLabel(result.endDate)}</span>
-                  {result.averageListingsPerDay !== null && (
-                    <span>{result.averageListingsPerDay.toFixed(1)} on days with matches, on average</span>
-                  )}
-                  {result.total === 0 && <span>No recorded matches for these filters.</span>}
-                </>
-              )}
+      {compact ? (
+        <div aria-live="polite">
+          {hasForecast && result && (
+            <div className="forecaster-compact-result">
+              <div className="forecaster-compact-metric">
+                <strong>{formatCalendarDayAverage(result.total, result.days)}</strong>
+                <span>Avg. matching listings/day</span>
+              </div>
+              <p>Based on the last {result.days} days. NYC listings slow on weekends.</p>
             </div>
-          </>
-        )}
-      </div>
+          )}
+        </div>
+      ) : (
+        <div className={`forecaster-result ${hasForecast ? 'visible' : ''}`} aria-live="polite">
+          {hasForecast && result && (
+            <>
+              <div className="forecaster-result-number">{result.total.toLocaleString('en-US')}</div>
+              <div className="forecaster-result-copy">
+                <strong>matching {matchLabel(result.total)} recorded</strong>
+                <span>Across {result.matchingDays} of {result.days} days · {dateLabel(result.startDate)}–{dateLabel(result.endDate)}</span>
+                {result.averageListingsPerDay !== null && (
+                  <span>{result.averageListingsPerDay.toFixed(1)} on days with matches, on average</span>
+                )}
+                {result.total === 0 && <span>No recorded matches for these filters.</span>}
+              </div>
+            </>
+          )}
+        </div>
+      )}
 
       {!compact && hasForecast && result && lastCriteria && (
         <section className="forecaster-tradeoffs" aria-label="Search tradeoffs">
@@ -506,9 +510,9 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
       {compact ? (
         <div className="forecaster-compact-footer">
           {showAppStoreLink && hasForecast && result && (
-            <TrackedAppStoreLink className="cta-button" placement="forecaster" label="Get FirstMover alerts" />
+            <TrackedAppStoreLink className="forecaster-compact-alerts" placement="forecaster" label="Get alerts" />
           )}
-          <a href="/tools/notification-forecast">Compare neighborhoods &amp; budgets</a>
+          <a className="forecaster-compact-compare" href="/tools/notification-forecast">Compare searches <span aria-hidden="true">→</span></a>
         </div>
       ) : showAppStoreLink && hasForecast && result && (
         <div style={{ padding: '20px 24px' }}>
