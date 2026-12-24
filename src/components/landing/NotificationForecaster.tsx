@@ -17,8 +17,12 @@ type Neighborhood = {
 
 const neighborhoods = neighborhoodData as Neighborhood[];
 const DEFAULT_NAMES = ['Tribeca', 'Kips Bay', 'Gramercy Park'];
+const HOME_DEFAULT_NAMES = ['Kips Bay', 'Gramercy Park', 'Murray Hill', 'East Village', 'Lower East Side'];
 const DEFAULT_IDS = neighborhoods
   .filter(({ name }) => DEFAULT_NAMES.includes(name))
+  .map(({ id }) => id);
+const HOME_DEFAULT_IDS = neighborhoods
+  .filter(({ name }) => HOME_DEFAULT_NAMES.includes(name))
   .map(({ id }) => id);
 const BEDROOM_OPTIONS = [0, 1, 2, 3, 4] as const;
 const BATHROOM_OPTIONS = [0, 1, 1.5, 2, 3] as const;
@@ -59,11 +63,13 @@ function bathroomLabel(value: number) {
 }
 
 export function NotificationForecaster({ showAppStoreLink = false, compact = false }: { showAppStoreLink?: boolean; compact?: boolean } = {}) {
-  const [selectedIds, setSelectedIds] = useState<number[]>(DEFAULT_IDS);
+  const defaultIds = compact ? HOME_DEFAULT_IDS : DEFAULT_IDS;
+  const defaultMaxPrice = compact ? '3500' : '5000';
+  const [selectedIds, setSelectedIds] = useState<number[]>(defaultIds);
   const [query, setQuery] = useState('');
   const [minPrice, setMinPrice] = useState('2500');
-  const [maxPrice, setMaxPrice] = useState('5000');
-  const [selectedBedrooms, setSelectedBedrooms] = useState<number[]>([]);
+  const [maxPrice, setMaxPrice] = useState(defaultMaxPrice);
+  const [selectedBedrooms, setSelectedBedrooms] = useState<number[]>(compact ? [0, 1] : []);
   const [minBathroom, setMinBathroom] = useState(0);
   const [result, setResult] = useState<ForecastResult | null>(null);
   const [lastCriteria, setLastCriteria] = useState<ForecastCriteria | null>(null);
@@ -101,11 +107,11 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
   }, [query, selectedIds]);
 
   const reset = () => {
-    setSelectedIds(DEFAULT_IDS);
+    setSelectedIds(defaultIds);
     setQuery('');
     setMinPrice('2500');
-    setMaxPrice('5000');
-    setSelectedBedrooms([]);
+    setMaxPrice(defaultMaxPrice);
+    setSelectedBedrooms(compact ? [0, 1] : []);
     setMinBathroom(0);
     setResult(null);
     setLastCriteria(null);
@@ -426,9 +432,9 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
             <div className="forecaster-result-copy">
               {compact ? (
                 <>
-                  <strong>Average matching listings/day</strong>
-                  <span>{result.total.toLocaleString('en-US')} {result.total === 1 ? 'match' : 'matches'} in the last {result.days} completed days</span>
-                  <span>{result.matchingDays} {result.matchingDays === 1 ? 'day' : 'days'} with matches</span>
+                  <strong>Average matching listings per day</strong>
+                  <span>{result.total.toLocaleString('en-US')} {result.total === 1 ? 'match' : 'matches'} in the last {result.days} days</span>
+                  <span>NYC listings tend to slow on weekends.</span>
                 </>
               ) : (
                 <>
