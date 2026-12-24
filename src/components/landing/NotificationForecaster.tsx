@@ -6,6 +6,7 @@ import neighborhoodData from '@/data/forecaster-neighborhoods.json';
 import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
 import { trackEvent } from '@/lib/analytics';
 import type { ForecastCriteria, ForecastResult } from '@/lib/forecast';
+import { formatCalendarDayAverage } from '@/lib/forecast-presentation';
 
 type Neighborhood = {
   id: number;
@@ -421,14 +422,24 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
       <div className={`forecaster-result ${hasForecast ? 'visible' : ''}`} aria-live="polite">
         {hasForecast && result && (
           <>
-            <div className="forecaster-result-number">{result.total.toLocaleString('en-US')}</div>
+            <div className="forecaster-result-number">{compact ? formatCalendarDayAverage(result.total, result.days) : result.total.toLocaleString('en-US')}</div>
             <div className="forecaster-result-copy">
-              <strong>matching {matchLabel(result.total)} recorded</strong>
-              <span>Across {result.matchingDays} of {result.days} days · {dateLabel(result.startDate)}–{dateLabel(result.endDate)}</span>
-              {!compact && result.averageListingsPerDay !== null && (
-                <span>{result.averageListingsPerDay.toFixed(1)} on days with matches, on average</span>
+              {compact ? (
+                <>
+                  <strong>Average matching listings/day</strong>
+                  <span>{result.total.toLocaleString('en-US')} {result.total === 1 ? 'match' : 'matches'} in the last {result.days} completed days</span>
+                  <span>{result.matchingDays} {result.matchingDays === 1 ? 'day' : 'days'} with matches</span>
+                </>
+              ) : (
+                <>
+                  <strong>matching {matchLabel(result.total)} recorded</strong>
+                  <span>Across {result.matchingDays} of {result.days} days · {dateLabel(result.startDate)}–{dateLabel(result.endDate)}</span>
+                  {result.averageListingsPerDay !== null && (
+                    <span>{result.averageListingsPerDay.toFixed(1)} on days with matches, on average</span>
+                  )}
+                  {result.total === 0 && <span>No recorded matches for these filters.</span>}
+                </>
               )}
-              {!compact && result.total === 0 && <span>No recorded matches for these filters.</span>}
             </div>
           </>
         )}
