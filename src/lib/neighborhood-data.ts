@@ -1,5 +1,6 @@
 import { getPool } from './db';
 import { getNeighborhoodAreaNames } from './neighborhoods';
+import { buildNeighborhoodOverallQuery, normalizeNeighborhoodOverall } from './neighborhood-snapshot';
 
 export interface RentByBedroom {
   bedroom_count: number;
@@ -29,6 +30,7 @@ export interface NeighborhoodRentData {
   recent_listings: RecentListing[];
   avg_price: number;
   median_price: number;
+  snapshot_at: string | null;
 }
 
 const BED_LABELS: Record<number, string> = {
@@ -62,16 +64,7 @@ export async function getNeighborhoodRentData(neighborhoodName: string): Promise
     ORDER BY bedroom_count
   `;
 
-  const overallQuery = `
-    SELECT
-      COUNT(*) as total,
-      ROUND(AVG(price)) as avg_price,
-      ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY price)) as median_price
-    FROM listings
-    WHERE area_name IN (${placeholders})
-      AND created_at >= NOW() - INTERVAL '30 days'
-      AND price > 0
-  `;
+  const overallQuery = buildNeighborhoodOverallQuery(placeholders);
 
   const recentQuery = `
     SELECT id, street, unit, price, bedroom_count, full_bathroom_count,
@@ -101,7 +94,7 @@ export async function getNeighborhoodRentData(neighborhoodName: string): Promise
     max_rent: parseInt(row.max_rent),
   }));
 
-  const overall = overallResult.rows[0] || { total: 0, avg_price: 0, median_price: 0 };
+  const overall = normalizeNeighborhoodOverall(overallResult.rows[0]);
 
   const recent_listings: RecentListing[] = recentResult.rows.map(row => ({
     id: row.id,
@@ -118,9 +111,10 @@ export async function getNeighborhoodRentData(neighborhoodName: string): Promise
 
   return {
     rents,
-    total_listings: parseInt(overall.total),
+    total_listings: overall.total_listings,
     recent_listings,
-    avg_price: parseInt(overall.avg_price || 0),
-    median_price: parseInt(overall.median_price || 0),
+    avg_price: overall.avg_price,
+    median_price: overall.median_price,
+    snapshot_at: overall.snapshot_at,
   };
 }

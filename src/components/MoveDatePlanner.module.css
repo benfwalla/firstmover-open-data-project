@@ -56,3 +56,8 @@
   .primary, .secondary { width: 100%; }
   .field input { font-size: 16px; }
 }
+
+.alerts { margin-top: 16px; border-top: 1px solid var(--light-gray); padding-top: 16px; }
+.alerts p { margin-bottom: 10px; }
+
+.alerts a { color: #fff; text-decoration: none; }

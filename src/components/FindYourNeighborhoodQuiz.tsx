@@ -1,5 +1,7 @@
 'use client';
 
+import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
+
 import { useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { ArrowsClockwise, CopySimple, ArrowLeft } from '@phosphor-icons/react';
@@ -425,9 +427,12 @@ export function FindYourNeighborhoodQuiz() {
                   );
                 })}
 
-                <p className="fm-attribution" style={{ marginTop: '24px', textAlign: 'center' }}>
-                  Get alerts for these neighborhoods · <a href="https://firstmovernyc.com" target="_blank" rel="noopener noreferrer">FirstMover</a>
-                </p>
+                {neighborhoods.length > 0 && (
+                  <div style={{ marginTop: '24px', textAlign: 'center' }}>
+                    <p className="fm-attribution" style={{ marginBottom: '12px' }}>Shortlisted a few neighborhoods? Get alerts for new matching rentals.</p>
+                    <TrackedAppStoreLink className="cta-button" placement="neighborhood_quiz" label="Get listing alerts" />
+                  </div>
+                )}
               </div>
             )}
           </div>

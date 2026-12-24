@@ -16,6 +16,8 @@ import {
 import { getNeighborhoodRentData } from '@/lib/neighborhood-data';
 import { formatPrice } from '@/lib/utils';
 import { AppDownloadCTA } from '@/components/AppDownloadCTA';
+import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
+import { neighborhoodSearchCopy, rentAnswer, snapshotDateLabel } from '@/lib/neighborhood-seo';
 
 export async function generateStaticParams() {
   return getAllNeighborhoodSlugs().map((slug) => ({ slug }));
@@ -33,8 +35,7 @@ export async function generateMetadata({
   const data = getNeighborhoodStaticData(name);
   if (!data) return {};
 
-  const title = `${name} Rent Prices & Apartment Data · FirstMover`;
-  const description = `Current median rent, listings, subway access, and commute times for ${name}, ${data.borough}. Powered by the latest NYC rental listing data.`;
+  const { title, description } = neighborhoodSearchCopy(name, data.borough);
 
   return {
     title,
@@ -48,13 +49,13 @@ function timeAgo(dateStr: string): string {
   const now = Date.now();
   const then = new Date(dateStr).getTime();
   const mins = Math.round((now - then) / 60000);
-  if (mins < 1) return 'Just listed';
-  if (mins < 60) return `Listed ${mins} min ago`;
+  if (mins < 1) return 'Just recorded';
+  if (mins < 60) return `Recorded ${mins} min ago`;
   const hrs = Math.round(mins / 60);
-  if (hrs < 24) return `Listed ${hrs}h ago`;
+  if (hrs < 24) return `Recorded ${hrs}h ago`;
   const days = Math.round(hrs / 24);
-  if (days === 1) return 'Listed yesterday';
-  return `Listed ${days} days ago`;
+  if (days === 1) return 'Recorded yesterday';
+  return `Recorded ${days} days ago`;
 }
 
 function bedroomLabel(n: number): string {
@@ -86,6 +87,7 @@ export default async function NeighborhoodPage({
 
   const hasData = rentData && rentData.total_listings > 0;
   const areaIds = getNeighborhoodAreaIds(name);
+  const answer = hasData ? rentAnswer(name, rentData!.rents) : null;
 
   // Pick 6 nearby neighborhoods using lightweight coords lookup
   const allCoords = getAllNeighborhoodCoords();
@@ -151,7 +153,7 @@ export default async function NeighborhoodPage({
       {/* Header */}
       <header className="neighborhood-header">
         <h1 className="section-title" style={{ fontSize: '40px' }}>
-          {name}
+          {name} Apartments & Rent Prices
         </h1>
         <p className="section-subtitle">
           {staticData.parentNeighborhood ? (
@@ -178,10 +180,10 @@ export default async function NeighborhoodPage({
           <div className="stat-card">
             <div className="label">Median Rent</div>
             <div className="value">{formatPrice(rentData!.median_price)}</div>
-            <div className="note">across all unit types</div>
+            <div className="note">asking rent across all unit types</div>
           </div>
           <div className="stat-card">
-            <div className="label">Listings This Month</div>
+            <div className="label">Recorded Listings</div>
             <div className="value">{rentData!.total_listings.toLocaleString()}</div>
             <div className="note">last 30 days</div>
           </div>
@@ -191,6 +193,17 @@ export default async function NeighborhoodPage({
             <div className="note">mean asking price</div>
           </div>
         </div>
+      )}
+
+      {hasData && (
+        <section className="neighborhood-section" aria-label="Apartment search in this neighborhood">
+          <h2 className="neighborhood-section-title">How much does it cost to rent in {name}?</h2>
+          {rentData!.snapshot_at && <p className="neighborhood-section-desc">30-day capture snapshot ending {snapshotDateLabel(rentData!.snapshot_at)} (New York time).</p>}
+          {answer && <p className="neighborhood-section-desc">{answer}</p>}
+          {!answer && <p className="neighborhood-section-desc">There are not enough recent records by bedroom size for a reliable comparison. See the available sample counts below.</p>}
+          <p className="neighborhood-section-desc">Compare your budget and nearby neighborhoods with the <Link href="/tools/notification-forecast">listing forecaster</Link>. Want to catch the next match?</p>
+          <TrackedAppStoreLink className="cta-button" placement="neighborhood_stats" label="Set up listing alerts" />
+        </section>
       )}
 
       {/* Rent by bedroom */}
@@ -245,7 +258,7 @@ export default async function NeighborhoodPage({
         <section className="neighborhood-section">
           <h2 className="neighborhood-section-title">Recent Listings</h2>
           <p className="neighborhood-section-desc">
-            The latest apartments listed in {name}.
+            Recently recorded listings in {name}. Availability may have changed.
           </p>
           <div className="listing-grid">
             {rentData!.recent_listings.map((listing) => (
