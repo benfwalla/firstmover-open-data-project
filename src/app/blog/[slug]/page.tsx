@@ -11,6 +11,7 @@ import {
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { AppDownloadCTA } from '@/components/AppDownloadCTA';
+import { MoveDatePlanner } from '@/components/MoveDatePlanner';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -64,6 +65,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     DataAttribution,
     PriceTrendsChart,
     NeighborhoodMap,
+    MoveDatePlanner,
   });
 
   const articleJsonLd = {
@@ -72,7 +74,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     headline: post.frontmatter.title,
     description: post.frontmatter.description,
     datePublished: post.frontmatter.date,
-    dateModified: post.frontmatter.date,
+    dateModified: post.frontmatter.updatedAt || post.frontmatter.date,
     image: 'https://www.firstmovernyc.com/og-image.png',
     author: {
       '@type': 'Organization',
