@@ -5,6 +5,7 @@ import { Check, MagnifyingGlass, X } from '@phosphor-icons/react';
 import neighborhoodData from '@/data/forecaster-neighborhoods.json';
 import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
 import { trackEvent } from '@/lib/analytics';
+import type { ForecastCriteria, ForecastResult } from '@/lib/forecast';
 
 type Neighborhood = {
   id: number;
@@ -63,7 +64,12 @@ export function NotificationForecaster({ showAppStoreLink = false }: { showAppSt
   const [maxPrice, setMaxPrice] = useState('5000');
   const [selectedBedrooms, setSelectedBedrooms] = useState<number[]>([]);
   const [minBathroom, setMinBathroom] = useState(0);
-  const [average, setAverage] = useState<number | null>(null);
+  const [result, setResult] = useState<ForecastResult | null>(null);
+  const [lastCriteria, setLastCriteria] = useState<ForecastCriteria | null>(null);
+  const [comparisonId, setComparisonId] = useState('');
+  const [comparedName, setComparedName] = useState('');
+  const [comparisonError, setComparisonError] = useState('');
+  const [comparing, setComparing] = useState(false);
   const [hasForecast, setHasForecast] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -100,7 +106,11 @@ export function NotificationForecaster({ showAppStoreLink = false }: { showAppSt
     setMaxPrice('5000');
     setSelectedBedrooms([]);
     setMinBathroom(0);
-    setAverage(null);
+    setResult(null);
+    setLastCriteria(null);
+    setComparisonId('');
+    setComparedName('');
+    setComparisonError('');
     setHasForecast(false);
     setError('');
   };
@@ -167,23 +177,29 @@ export function NotificationForecaster({ showAppStoreLink = false }: { showAppSt
         ]
       : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
+    const criteria: ForecastCriteria = {
+      neighborhoods: expandedNeighborhoods,
+      minPrice: parsedMinPrice,
+      maxPrice: parsedMaxPrice,
+      bedrooms: bedroomValues,
+      minBathroom,
+    };
+
     setLoading(true);
+    setComparisonId('');
+    setComparedName('');
+    setComparisonError('');
     try {
       const response = await fetch('/api/notification-forecast', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          neighborhoods: expandedNeighborhoods,
-          minPrice: parsedMinPrice,
-          maxPrice: parsedMaxPrice,
-          bedrooms: bedroomValues,
-          minBathroom,
-        }),
+        body: JSON.stringify(criteria),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'The forecast could not be loaded.');
 
-      setAverage(payload.averageListingsPerDay);
+      setResult(payload);
+      setLastCriteria(criteria);
       setHasForecast(true);
       try {
         trackEvent('forecast_result_viewed', { tool: 'notification_forecaster' });
@@ -201,16 +217,59 @@ export function NotificationForecaster({ showAppStoreLink = false }: { showAppSt
     }
   };
 
+  const compareNeighborhood = async () => {
+    if (!lastCriteria || !comparisonId || comparing || loading) return;
+    const neighborhood = neighborhoodById.get(Number(comparisonId));
+    if (!neighborhood) return;
+    setComparing(true);
+    setComparisonError('');
+    try {
+      const response = await fetch('/api/notification-forecast', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...lastCriteria,
+          comparisonNeighborhoods: [...new Set(expandNeighborhood(neighborhood.id).map(({ name }) => name))],
+        }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'The comparison could not be loaded.');
+      setResult(payload);
+      setComparedName(neighborhood.name);
+      try {
+        trackEvent('forecast_comparison_viewed', { tool: 'notification_forecaster' });
+      } catch {
+        // Analytics should never interfere with showing the result.
+      }
+    } catch (comparisonFailure) {
+      setComparisonError(comparisonFailure instanceof Error ? comparisonFailure.message : 'The comparison could not be loaded.');
+    } finally {
+      setComparing(false);
+    }
+  };
+
+  const compareOptions = useMemo(() => {
+    const selected = new Set(lastCriteria?.neighborhoods ?? []);
+    return neighborhoods.filter(({ id, name }) => id !== 1 && !selected.has(name))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [lastCriteria]);
+
+  const priceLabel = (price: number) => '$' + price.toLocaleString('en-US');
+  const dateLabel = (date: string) => new Date(date + 'T00:00:00Z')
+    .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const matchLabel = (count: number) => count === 1 ? 'listing' : 'listings';
+
   return (
     <div className="forecaster-card">
       <div className="forecaster-card-header">
         <h3>Notification forecaster</h3>
-        <button className="forecaster-reset" type="button" onClick={reset}>
+        <button className="forecaster-reset" type="button" disabled={loading || comparing} onClick={reset}>
           Reset
         </button>
       </div>
 
       <form onSubmit={submitForecast} className="forecaster-form">
+        <fieldset className="forecaster-form-fields" disabled={loading || comparing}>
         <div className="forecaster-field forecaster-neighborhood-field">
           <label htmlFor="forecaster-neighborhood">Where are you looking?</label>
           <div className="forecaster-search-wrap">
@@ -356,28 +415,78 @@ export function NotificationForecaster({ showAppStoreLink = false }: { showAppSt
         <button className="forecaster-submit" type="submit" disabled={loading}>
           {loading ? 'Reading the market…' : 'See my forecast'}
         </button>
+        </fieldset>
       </form>
 
       <div className={`forecaster-result ${hasForecast ? 'visible' : ''}`} aria-live="polite">
-        {hasForecast && (
-          average === null ? (
-            <div>
-              <strong>No recent matches</strong>
-              <span>Try a wider price range or nearby neighborhoods.</span>
+        {hasForecast && result && (
+          <>
+            <div className="forecaster-result-number">{result.total.toLocaleString('en-US')}</div>
+            <div className="forecaster-result-copy">
+              <strong>matching {matchLabel(result.total)} recorded</strong>
+              <span>Across {result.matchingDays} of {result.days} days · {dateLabel(result.startDate)}–{dateLabel(result.endDate)}</span>
+              {result.averageListingsPerDay !== null && (
+                <span>{result.averageListingsPerDay.toFixed(1)} on days with matches, on average</span>
+              )}
+              {result.total === 0 && <span>No recorded matches for these filters.</span>}
             </div>
-          ) : (
-            <>
-              <div className="forecaster-result-number">{average.toFixed(1)}</div>
-              <div className="forecaster-result-copy">
-                <strong>{average === 1 ? 'matching listing' : 'matching listings'} on days with matches</strong>
-                <span>Based on the last 14 days. Days without matches are not included in this average.</span>
-              </div>
-            </>
-          )
+          </>
         )}
       </div>
 
-      {showAppStoreLink && hasForecast && average !== null && (
+      {hasForecast && result && lastCriteria && (
+        <section className="forecaster-tradeoffs" aria-label="Search tradeoffs">
+          <h4>What if you change your search?</h4>
+          <p className="forecaster-tradeoff-note">Same dates, bedrooms, bathrooms and minimum rent. Counts are recorded listings, not currently available apartments.</p>
+          <div className="forecaster-tradeoff-table">
+            <div className="forecaster-tradeoff-row">
+              <span>Current max · {priceLabel(lastCriteria.maxPrice)}/mo</span>
+              <strong>{result.total.toLocaleString('en-US')} {matchLabel(result.total)}</strong>
+            </div>
+            {result.budgetOptions.map(({ maxPrice: cap, total }) => (
+              <div className="forecaster-tradeoff-row" key={cap}>
+                <span>{priceLabel(cap)}/mo <small>+{priceLabel(cap - lastCriteria.maxPrice)}/mo</small></span>
+                <strong>{total.toLocaleString('en-US')} {matchLabel(total)}
+                  <small className="forecaster-match-delta">{total - result.total === 0 ? 'No extra matches' : `+${(total - result.total).toLocaleString('en-US')} more`}</small>
+                </strong>
+              </div>
+            ))}
+          </div>
+          <div className="forecaster-compare">
+            <label htmlFor="forecaster-compare-neighborhood">Or compare a different neighborhood at your budget</label>
+            <div className="forecaster-compare-controls">
+              <select
+                id="forecaster-compare-neighborhood"
+                value={comparisonId}
+                onChange={(event) => { setComparisonId(event.target.value); setComparisonError(''); }}
+                disabled={comparing || loading}
+              >
+                <option value="">Choose a neighborhood</option>
+                {compareOptions.map(({ id, name, group }) => (
+                  <option key={id} value={id}>{name}{group && group !== 'Borough' ? ` (${group})` : ''}</option>
+                ))}
+              </select>
+              <button className="forecaster-compare-button" type="button" disabled={!comparisonId || comparing || loading} onClick={compareNeighborhood}>
+                {comparing ? 'Comparing…' : 'Compare'}
+              </button>
+            </div>
+            <div aria-live="polite">
+              {comparisonError && <p className="forecaster-error" role="alert">{comparisonError}</p>}
+              {comparedName && result.comparisonTotal !== null && (
+                <div className="forecaster-tradeoff-row forecaster-comparison-result">
+                  <span>{comparedName} only <small>Same {priceLabel(lastCriteria.maxPrice)}/mo max</small></span>
+                  <strong>{result.comparisonTotal.toLocaleString('en-US')} {matchLabel(result.comparisonTotal)}
+                    <small className="forecaster-match-delta">{result.comparisonTotal === result.total ? 'Same count' :
+                      `${Math.abs(result.comparisonTotal - result.total).toLocaleString('en-US')} ${result.comparisonTotal > result.total ? 'more' : 'fewer'}`}</small>
+                  </strong>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {showAppStoreLink && hasForecast && result && (
         <div style={{ padding: '20px 24px' }}>
           <p style={{ marginBottom: '12px' }}>Want to know when the next match comes up?</p>
           <TrackedAppStoreLink className="cta-button" placement="forecaster" label="Get FirstMover alerts" />
