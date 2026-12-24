@@ -2362,15 +2362,12 @@ body:has(.landing-page) { background: var(--bg); }
   transform: rotate(var(--notif-rotation, 0deg));
 }
 
-.hero-notif-1 { --notif-distance: -70px; --notif-rotation: -4deg; }
-.hero-notif-2 { --notif-distance: -110px; --notif-rotation: 3deg; }
-.hero-notif-3 { --notif-distance: -90px; --notif-rotation: -2.5deg; }
+.hero-notif-1 { --notif-x: var(--hero-notif-x-1, 0px); --notif-rotation: -4deg; }
+.hero-notif-2 { --notif-x: var(--hero-notif-x-2, 0px); --notif-rotation: 3deg; }
+.hero-notif-3 { --notif-x: var(--hero-notif-x-3, 0px); --notif-rotation: -2.5deg; }
 .hero-notifs-right .hero-notif-1 { --notif-rotation: 4deg; }
 .hero-notifs-right .hero-notif-2 { --notif-rotation: -3deg; }
 .hero-notifs-right .hero-notif-3 { --notif-rotation: 2.5deg; }
-.hero-notifs-right .hero-notif-1 { --notif-distance: 70px; }
-.hero-notifs-right .hero-notif-2 { --notif-distance: 110px; }
-.hero-notifs-right .hero-notif-3 { --notif-distance: 90px; }
 
 .hero-notifs-left .hero-notif-svg {
   mask-image: radial-gradient(95% 301% at 2.7% 57.7%, #000 0%, transparent 100%);
@@ -2389,33 +2386,28 @@ body:has(.landing-page) { background: var(--bg); }
   display: block;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .landing-hero-text-group {
-      animation: hero-copy-scroll linear both;
-      animation-timeline: view(block);
-      animation-range: exit 0% exit 55%;
-      will-change: transform, opacity;
-    }
-
-    .hero-notif-svg {
-      animation: hero-notification-spread linear both;
-      animation-timeline: view(block);
-      animation-range: exit 0% exit 48%;
-      will-change: transform, opacity;
-    }
-
+/* Match the original hero-wide scroll progress, not each card's viewport position. */
+@media (min-width: 811px) and (prefers-reduced-motion: no-preference) {
+  .landing-hero-text-group {
+    opacity: var(--hero-copy-opacity, 1);
+    transform: translate3d(0, var(--hero-copy-y, 0px), 0) scale(var(--hero-copy-scale, 1));
+    will-change: transform, opacity;
   }
-}
 
-@keyframes hero-copy-scroll {
-  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  to { opacity: 0; transform: translate3d(0, 160px, 0) scale(0.76); }
-}
+  .landing-hero-text-group:focus-within {
+    opacity: 1;
+    transform: none;
+  }
 
-@keyframes hero-notification-spread {
-  from { opacity: 0.25; transform: translate3d(0, 0, 0) rotate(var(--notif-rotation)); }
-  to { opacity: 1; transform: translate3d(var(--notif-distance), 0, 0) rotate(var(--notif-rotation)); }
+  .hero-notif-svg {
+    opacity: var(--hero-notif-opacity, 0);
+    transform: translate3d(var(--notif-x), 0, 0) rotate(var(--notif-rotation));
+    will-change: transform, opacity;
+  }
+
+  .hero-notifs-left .hero-notif-svg {
+    transform: translate3d(calc(-1 * var(--notif-x)), 0, 0) rotate(var(--notif-rotation));
+  }
 }
 
 .landing-hero-sub {
@@ -2451,7 +2443,7 @@ body:has(.landing-page) { background: var(--bg); }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
-  align-items: start;
+  align-items: center;
   margin-bottom: 48px;
 }
 
@@ -3319,11 +3311,6 @@ body:has(.landing-page) { background: var(--bg); }
     font-size: 36px;
   }
 
-  @keyframes hero-copy-scroll {
-    from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    to { opacity: 0; transform: translate3d(0, 100px, 0) scale(0.86); }
-  }
-
   .hero-phone-mockup {
     width: 95%;
     max-width: 380px;
@@ -3395,4 +3382,22 @@ body:has(.landing-page) { background: var(--bg); }
 @media (max-width: 560px) {
   .forecaster-tradeoffs { padding: 18px; }
   .forecaster-tradeoff-row { gap: 8px; padding: 10px; }
+}
+
+/* Keep the homepage forecast short; full comparisons live on the dedicated tool. */
+.forecaster-compact-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 16px 24px;
+}
+.forecaster-compact-footer > a:not(.cta-button) {
+  font: 600 13px/1.4 var(--font-body);
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .forecaster-compact-footer { padding: 16px 18px; }
 }

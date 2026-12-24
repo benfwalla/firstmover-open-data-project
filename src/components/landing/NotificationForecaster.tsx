@@ -57,7 +57,7 @@ function bathroomLabel(value: number) {
   return `${value}+`;
 }
 
-export function NotificationForecaster({ showAppStoreLink = false }: { showAppStoreLink?: boolean } = {}) {
+export function NotificationForecaster({ showAppStoreLink = false, compact = false }: { showAppStoreLink?: boolean; compact?: boolean } = {}) {
   const [selectedIds, setSelectedIds] = useState<number[]>(DEFAULT_IDS);
   const [query, setQuery] = useState('');
   const [minPrice, setMinPrice] = useState('2500');
@@ -425,16 +425,16 @@ export function NotificationForecaster({ showAppStoreLink = false }: { showAppSt
             <div className="forecaster-result-copy">
               <strong>matching {matchLabel(result.total)} recorded</strong>
               <span>Across {result.matchingDays} of {result.days} days · {dateLabel(result.startDate)}–{dateLabel(result.endDate)}</span>
-              {result.averageListingsPerDay !== null && (
+              {!compact && result.averageListingsPerDay !== null && (
                 <span>{result.averageListingsPerDay.toFixed(1)} on days with matches, on average</span>
               )}
-              {result.total === 0 && <span>No recorded matches for these filters.</span>}
+              {!compact && result.total === 0 && <span>No recorded matches for these filters.</span>}
             </div>
           </>
         )}
       </div>
 
-      {hasForecast && result && lastCriteria && (
+      {!compact && hasForecast && result && lastCriteria && (
         <section className="forecaster-tradeoffs" aria-label="Search tradeoffs">
           <h4>What if you change your search?</h4>
           <p className="forecaster-tradeoff-note">Same dates, bedrooms, bathrooms and minimum rent. Counts are recorded listings, not currently available apartments.</p>
@@ -486,7 +486,14 @@ export function NotificationForecaster({ showAppStoreLink = false }: { showAppSt
         </section>
       )}
 
-      {showAppStoreLink && hasForecast && result && (
+      {compact ? (
+        <div className="forecaster-compact-footer">
+          {showAppStoreLink && hasForecast && result && (
+            <TrackedAppStoreLink className="cta-button" placement="forecaster" label="Get FirstMover alerts" />
+          )}
+          <a href="/tools/notification-forecast">Compare neighborhoods &amp; budgets</a>
+        </div>
+      ) : showAppStoreLink && hasForecast && result && (
         <div style={{ padding: '20px 24px' }}>
           <p style={{ marginBottom: '12px' }}>Want to know when the next match comes up?</p>
           <TrackedAppStoreLink className="cta-button" placement="forecaster" label="Get FirstMover alerts" />

@@ -1,4 +1,5 @@
 import { Eye, Lightning, CheckCircle, BellRinging, MagnifyingGlass, PaperPlaneTilt } from '@phosphor-icons/react/ssr';
+import { HeroMotion } from '@/components/landing/HeroMotion';
 import { LiveClock } from '@/components/landing/LiveClock';
 import { NotificationForecaster } from '@/components/landing/NotificationForecaster';
 import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
@@ -54,7 +55,7 @@ function LandingNav() {
 
 function HeroSection() {
   return (
-    <section className="landing-hero">
+    <HeroMotion>
       <div className="landing-hero-bg">
         <img src={IMAGES.heroBg} alt="" width="768" height="644" fetchPriority="high" decoding="async" />
       </div>
@@ -126,7 +127,7 @@ function HeroSection() {
           Free trial, then $30 lifetime.
         </p>
       </div>
-    </section>
+    </HeroMotion>
   );
 }
 
@@ -162,12 +163,7 @@ function ValuePropSection() {
               </ul>
             </div>
             <div className="landing-value-right">
-              <NotificationForecaster showAppStoreLink />
-              <p style={{ marginTop: '16px' }}>
-                <a href="/tools/notification-forecast" style={{ color: '#fff', textDecoration: 'underline' }}>
-                  Open the apartment listing forecaster
-                </a>
-              </p>
+              <NotificationForecaster showAppStoreLink compact />
             </div>
           </div>
 
