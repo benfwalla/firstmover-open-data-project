@@ -162,7 +162,7 @@ function ValuePropSection() {
               </ul>
             </div>
             <div className="landing-value-right">
-              <NotificationForecaster />
+              <NotificationForecaster showAppStoreLink />
               <p style={{ marginTop: '16px' }}>
                 <a href="/tools/notification-forecast" style={{ color: '#fff', textDecoration: 'underline' }}>
                   Open the apartment listing forecaster

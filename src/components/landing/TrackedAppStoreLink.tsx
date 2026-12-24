@@ -3,12 +3,15 @@
 import { AppStoreLogo } from '@phosphor-icons/react';
 import { trackEvent } from '@/lib/analytics';
 
-const APP_STORE_URL = 'https://apps.apple.com/app/id6740444528';
+import { getAppStoreUrl, type AppStorePlacement } from '@/lib/app-store-links';
+export function recordAppStoreClick(placement: AppStorePlacement) {
+  try { trackEvent('app_store_click', { placement }); } catch { /* Never block navigation. */ }
+}
 
 type TrackedAppStoreLinkProps = {
   className: string;
   label: string;
-  placement: 'navigation' | 'hero' | 'footer' | 'forecaster';
+  placement: AppStorePlacement;
   iconSize?: number;
 };
 
@@ -20,11 +23,11 @@ export function TrackedAppStoreLink({
 }: TrackedAppStoreLinkProps) {
   return (
     <a
-      href={APP_STORE_URL}
+      href={getAppStoreUrl(placement)}
       target="_blank"
       rel="noopener noreferrer"
       className={className}
-      onClick={() => trackEvent('app_store_click', { placement })}
+      onClick={() => recordAppStoreClick(placement)}
     >
       <AppStoreLogo size={iconSize} weight="regular" aria-hidden="true" />
       {label}

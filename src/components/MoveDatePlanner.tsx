@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from 'react';
 import { CalendarBlank, CheckCircle, DownloadSimple, MagnifyingGlass } from '@phosphor-icons/react';
 import { buildSearchCalendar, createSearchPlan, formatDateOnly, newYorkToday, type SearchPlan } from '@/lib/move-date-planner';
 import { trackEvent } from '@/lib/analytics';
+import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
 import styles from './MoveDatePlanner.module.css';
 
 type PlanWithId = SearchPlan & { id: string };
@@ -131,6 +132,10 @@ export function MoveDatePlanner() {
             </button>
             <p className={styles.downloadNote}>Two all-day calendar reminders (one if both tasks are due today). Import the .ics file into your calendar.</p>
             {downloadError && <p className={styles.error} role="alert">{downloadError}</p>}
+            <div className={styles.alerts}>
+              <p>When you start watching, let FirstMover notify you about new apartments that match your search.</p>
+              <TrackedAppStoreLink className="cta-button" placement="move_date_planner" label="Set up listing alerts" />
+            </div>
           </div>
         )}
       </div>

@@ -1,6 +1,7 @@
-import Link from 'next/link';
+'use client';
 
-const APP_STORE_URL = 'https://apps.apple.com/us/app/firstmover/id6740444528';
+import { recordAppStoreClick } from '@/components/landing/TrackedAppStoreLink';
+import { getAppStoreUrl } from '@/lib/app-store-links';
 const BADGE_URL = 'https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us';
 
 export function AppDownloadCTA({ neighborhood }: { neighborhood?: string }) {
@@ -45,7 +46,7 @@ export function AppDownloadCTA({ neighborhood }: { neighborhood?: string }) {
       >
         {body}
       </p>
-      <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+      <a href={getAppStoreUrl(neighborhood ? 'neighborhood_footer' : 'blog_footer')} target="_blank" rel="noopener noreferrer" onClick={() => recordAppStoreClick(neighborhood ? 'neighborhood_footer' : 'blog_footer')}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={BADGE_URL}

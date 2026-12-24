@@ -29,6 +29,7 @@ export interface NeighborhoodRentData {
   recent_listings: RecentListing[];
   avg_price: number;
   median_price: number;
+  snapshot_at: string;
 }
 
 const BED_LABELS: Record<number, string> = {
@@ -122,5 +123,6 @@ export async function getNeighborhoodRentData(neighborhoodName: string): Promise
     recent_listings,
     avg_price: parseInt(overall.avg_price || 0),
     median_price: parseInt(overall.median_price || 0),
+    snapshot_at: new Date(overall.snapshot_at).toISOString(),
   };
 }

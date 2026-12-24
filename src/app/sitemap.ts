@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPosts = getPostsByType('blog').map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.frontmatter.date),
+    lastModified: new Date(post.frontmatter.updatedAt || post.frontmatter.date),
   }));
 
   const reports = getPostsByType('report').map((post) => ({
