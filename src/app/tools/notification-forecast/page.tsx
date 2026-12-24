@@ -4,7 +4,7 @@ import { NotificationForecaster } from '@/components/landing/NotificationForecas
 
 const pageUrl = '/tools/notification-forecast';
 const title = 'NYC Apartment Listing Forecaster | FirstMover';
-const description = 'See how often NYC rentals matching your budget and neighborhoods appeared in the last 14 days. A free apartment search tool from FirstMover.';
+const description = 'Compare NYC rental listing counts at your budget and in nearby neighborhoods over the last 14 completed days. A free apartment search tool from FirstMover.';
 
 export const metadata: Metadata = {
   title,
@@ -19,8 +19,8 @@ export default function NotificationForecastPage() {
       <header className="section-header">
         <h1 className="section-title font-40">How often do NYC apartments come up at my budget?</h1>
         <p className="section-subtitle">
-          Pick the neighborhoods, rent range, and apartment size you want. See how many matching
-          rentals FirstMover found on days with matches in the last 14 days, on average.
+          Pick your neighborhoods, rent range, and apartment size. See how many matching rentals
+          FirstMover recorded over the last 14 completed New York calendar days, and compare budgets or neighborhoods.
         </p>
       </header>
 
@@ -29,15 +29,15 @@ export default function NotificationForecastPage() {
       <section aria-labelledby="forecast-methodology" style={{ marginTop: '40px' }}>
         <h2 className="section-title" id="forecast-methodology">How the estimate works</h2>
         <p className="tool-description">
-          We filter the rental listings FirstMover collected in the last 14 days by your choices.
-          We group matches by day and average the counts across days with at least one match. A
-          result of two means two matches on a day when something came up, not two every day.
+          We count rental listings FirstMover recorded during the last 14 completed calendar days in
+          New York. The matching-day count includes days with no matches in the denominator. The
+          smaller average shows how many listings appeared on days with at least one match.
         </p>
         <p className="tool-description" style={{ marginTop: '12px' }}>
-          No recent matches means we didn&apos;t capture any listings meeting those filters during
-          that window. Try adding a nearby neighborhood or widening your rent range. This is a
-          look at recent asking rents and listing activity, not a guarantee about what&apos;s
-          available now or what will be listed next.
+          Budget comparisons change only your maximum rent. Neighborhood comparisons replace your
+          chosen areas while keeping the other filters unchanged. Zero matches means we recorded
+          none meeting those criteria in that window. These are recorded asking rents, not a
+          census of the rental market or a guarantee of current availability.
         </p>
         <p style={{ marginTop: '18px' }}>
           <Link href="/open-data" style={{ textDecoration: 'underline' }}>Explore the underlying listing data</Link>
