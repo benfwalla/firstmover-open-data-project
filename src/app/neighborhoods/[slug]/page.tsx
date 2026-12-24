@@ -198,7 +198,7 @@ export default async function NeighborhoodPage({
       {hasData && (
         <section className="neighborhood-section" aria-label="Apartment search in this neighborhood">
           <h2 className="neighborhood-section-title">How much does it cost to rent in {name}?</h2>
-          <p className="neighborhood-section-desc">30-day capture snapshot ending {snapshotDateLabel(rentData!.snapshot_at)} (New York time).</p>
+          {rentData!.snapshot_at && <p className="neighborhood-section-desc">30-day capture snapshot ending {snapshotDateLabel(rentData!.snapshot_at)} (New York time).</p>}
           {answer && <p className="neighborhood-section-desc">{answer}</p>}
           {!answer && <p className="neighborhood-section-desc">There are not enough recent records by bedroom size for a reliable comparison. See the available sample counts below.</p>}
           <p className="neighborhood-section-desc">Compare your budget and nearby neighborhoods with the <Link href="/tools/notification-forecast">listing forecaster</Link>. Want to catch the next match?</p>

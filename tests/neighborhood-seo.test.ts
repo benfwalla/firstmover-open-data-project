@@ -30,3 +30,21 @@ test('normal App Store destination remains for every new placement pending verif
   expect(getAppStoreUrl('neighborhood_quiz')).toBe(APP_STORE_URL);
   expect(getAppStoreUrl('forecaster')).toBe(APP_STORE_URL);
 });
+
+import { buildNeighborhoodOverallQuery, normalizeNeighborhoodOverall } from '../src/lib/neighborhood-snapshot';
+test('actual aggregate SELECT includes snapshot_at and normalizes pg output', () => {
+  const query = buildNeighborhoodOverallQuery('$1,$2');
+  expect(query).toMatch(/SELECT\s+NOW\(\) AS snapshot_at,/i);
+  expect(query).toContain('area_name IN ($1,$2)');
+  expect(query).toContain("INTERVAL '30 days'");
+  expect(normalizeNeighborhoodOverall({
+    snapshot_at: new Date('2026-12-24T16:35:26.309Z'), total: '446', avg_price: '4200', median_price: '4000',
+  })).toEqual({ total_listings: 446, avg_price: 4200, median_price: 4000, snapshot_at: '2026-12-24T16:35:26.309Z' });
+});
+test('missing or malformed aggregate timestamp cannot discard otherwise valid rents or invent dates', () => {
+  expect(normalizeNeighborhoodOverall({total: '5', avg_price: '3000', median_price: '2900'})).toEqual({
+    total_listings: 5, avg_price: 3000, median_price: 2900, snapshot_at: null,
+  });
+  expect(normalizeNeighborhoodOverall({snapshot_at: 'invalid', total: 7}).snapshot_at).toBeNull();
+  expect(normalizeNeighborhoodOverall()).toEqual({total_listings: 0, avg_price: 0, median_price: 0, snapshot_at: null});
+});
