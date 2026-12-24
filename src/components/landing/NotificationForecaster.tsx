@@ -6,7 +6,7 @@ import neighborhoodData from '@/data/forecaster-neighborhoods.json';
 import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
 import { trackEvent } from '@/lib/analytics';
 import type { ForecastCriteria, ForecastResult } from '@/lib/forecast';
-import { formatCalendarDayAverage } from '@/lib/forecast-presentation';
+import { formatCalendarDayAverage, forecastPriceDefaults } from '@/lib/forecast-presentation';
 
 type Neighborhood = {
   id: number;
@@ -64,10 +64,10 @@ function bathroomLabel(value: number) {
 
 export function NotificationForecaster({ showAppStoreLink = false, compact = false }: { showAppStoreLink?: boolean; compact?: boolean } = {}) {
   const defaultIds = compact ? HOME_DEFAULT_IDS : DEFAULT_IDS;
-  const defaultMaxPrice = compact ? '3500' : '5000';
+  const { minPrice: defaultMinPrice, maxPrice: defaultMaxPrice } = forecastPriceDefaults(compact);
   const [selectedIds, setSelectedIds] = useState<number[]>(defaultIds);
   const [query, setQuery] = useState('');
-  const [minPrice, setMinPrice] = useState('2500');
+  const [minPrice, setMinPrice] = useState(defaultMinPrice);
   const [maxPrice, setMaxPrice] = useState(defaultMaxPrice);
   const [selectedBedrooms, setSelectedBedrooms] = useState<number[]>(compact ? [0, 1] : []);
   const [minBathroom, setMinBathroom] = useState(0);
@@ -109,7 +109,7 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
   const reset = () => {
     setSelectedIds(defaultIds);
     setQuery('');
-    setMinPrice('2500');
+    setMinPrice(defaultMinPrice);
     setMaxPrice(defaultMaxPrice);
     setSelectedBedrooms(compact ? [0, 1] : []);
     setMinBathroom(0);
