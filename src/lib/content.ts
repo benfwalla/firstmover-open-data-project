@@ -7,6 +7,7 @@ const CONTENT_DIR = path.join(process.cwd(), 'content');
 export interface PostFrontmatter {
   title: string;
   date: string;
+  updatedAt?: string;
   description: string;
   type: 'report' | 'blog';
   tags?: string[];
