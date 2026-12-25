@@ -48,7 +48,7 @@ test('missing years show gaps only between included editions', () => {
 test('archive is a direct public HTTPS link, independent of monthly listings', () => {
   expect(new URL(RENT_STABILIZED_ARCHIVE.url).protocol).toBe('https:');
   expect(RENT_STABILIZED_ARCHIVE.url).not.toContain('nyc-rental-listings');
-  expect(RENT_STABILIZED_ARCHIVE.years).toEqual(REGISTRATIONS.map(edition => edition.year));
+  expect(REGISTRATIONS.map(edition => edition.year)).toEqual([...RENT_STABILIZED_ARCHIVE.years]);
 });
 
 test('2017–2025 have no gaps; HCR address-only releases retain exact source files and caveats', () => {
