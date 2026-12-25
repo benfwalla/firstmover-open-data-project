@@ -37,7 +37,7 @@ export default function RentStabilizedTable() {
                 </td>
                 <td><a className={styles.action} href={links.sheet} target="_blank" rel="noopener noreferrer" aria-label={`Open ${edition.year} registrations in Google Sheets`} title="Open Google Sheets"><SheetsIcon /></a></td>
                 <td><a className={styles.action} href={links.csv} aria-label={`Download ${edition.year} registrations CSV`} title="Download all boroughs as CSV"><DownloadIcon /></a></td>
-                <td><a className={`${styles.action} ${styles.source}`} href={links.source} aria-label={`View ${edition.year} original source PDFs`}>Source</a></td>
+                <td><a className={`${styles.action} ${styles.source}`} href={links.source} target="_blank" rel="noopener noreferrer" aria-label={`View ${edition.year} original RGB source page`}>Source</a></td>
               </tr>
             );
           })}
