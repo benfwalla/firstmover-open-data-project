@@ -1,23 +1,26 @@
 'use client';
 
+import Link from 'next/link';
 import { recordAppStoreClick } from '@/components/landing/TrackedAppStoreLink';
 import { getAppStoreUrl } from '@/lib/app-store-links';
 const BADGE_URL = 'https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us';
 
-export function AppDownloadCTA({ neighborhood }: { neighborhood?: string }) {
+export function AppDownloadCTA({ neighborhood, showBlogLinks = false }: { neighborhood?: string; showBlogLinks?: boolean }) {
   const title = neighborhood
     ? `Get alerts for ${neighborhood}`
     : 'Stop refreshing StreetEasy';
   const body = neighborhood
     ? `New listings in ${neighborhood}, sent to your phone the moment they appear.`
-    : 'Get push notifications the moment new NYC apartments hit the market.';
+    : showBlogLinks
+      ? 'Get instant alerts for new NYC rentals.'
+      : 'Get push notifications the moment new NYC apartments hit the market.';
 
   return (
     <div
       style={{
         border: '1px solid #e5e1dc',
         borderRadius: '12px',
-        padding: '32px',
+        padding: showBlogLinks ? '24px' : '32px',
         marginTop: '32px',
         marginBottom: '16px',
         textAlign: 'center',
@@ -54,6 +57,19 @@ export function AppDownloadCTA({ neighborhood }: { neighborhood?: string }) {
           style={{ height: '44px' }}
         />
       </a>
+      {showBlogLinks && (
+        <nav
+          aria-label="More FirstMover content"
+          style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '0 20px', marginTop: '12px', fontSize: '14px' }}
+        >
+          <Link href="/newsletter" style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', textDecoration: 'underline' }}>
+            Subscribe to monthly updates
+          </Link>
+          <Link href="/blog" style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center', textDecoration: 'underline' }}>
+            More posts
+          </Link>
+        </nav>
+      )}
     </div>
   );
 }
