@@ -4,6 +4,7 @@ import DownloadAllButton from '@/components/DownloadAllButton';
 import type { Metadata } from 'next';
 import buildingsMetadata from './buildings-metadata.json';
 import RentStabilizedTable from './RentStabilizedTable';
+import MonthlyListingTable from './MonthlyListingTable';
 
 export const metadata: Metadata = {
   title: 'Open Data · FirstMover Open Data Project',
@@ -203,34 +204,15 @@ export default function OpenDataPage() {
           <DownloadAllButton files={monthlyData.map((d) => ({ url: `${DATA_BASE}/${d.file}`, downloadName: toDownloadName(d.file) }))} readmeText={readmeText} />
         </div>
 
-        <div className="table-wrapper">
-          <table className="data-table" style={{ fontSize: '14px' }}>
-            <thead>
-              <tr>
-                <th>Month</th>
-                <th style={{ textAlign: 'right' }}>Listings</th>
-                <th style={{ textAlign: 'right' }}>CSV</th>
-              </tr>
-            </thead>
-            <tbody>
-              {monthlyData.map((d) => (
-                <tr key={d.file}>
-                  <td style={{ fontWeight: 500 }}>
-                    {d.month}
-                    {d.note && <span style={{ fontSize: '12px', color: '#999', marginLeft: '8px' }}>*{d.note}</span>}
-                  </td>
-                  <td style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{d.count.toLocaleString()}</td>
-                  <td style={{ textAlign: 'right' }}>
-                    <DownloadLink
-                      href={`${DATA_BASE}/${d.file}`}
-                      filename={toDownloadName(d.file)}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <MonthlyListingTable
+          rows={monthlyData.map((d) => ({
+            month: d.month,
+            count: d.count,
+            note: d.note,
+            url: `${DATA_BASE}/${d.file}`,
+            filename: toDownloadName(d.file),
+          }))}
+        />
 
         <details style={{ marginTop: '24px' }}>
           <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '15px', color: 'var(--text)', padding: '8px 0' }}>
