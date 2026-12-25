@@ -1,5 +1,13 @@
-import { REGISTRATIONS, registrationLinks } from './rent-stabilized-data';
+'use client';
+
+import { useState } from 'react';
+import { REGISTRATIONS, REGISTRATION_ORIGIN_LABELS, registrationLinks } from './rent-stabilized-data';
 import styles from './RentStabilizedTable.module.css';
+import archiveStyles from './MonthlyListingTable.module.css';
+import type { Registration } from './rent-stabilized-data';
+
+const INITIAL_YEARS = 6;
+const ARCHIVE_ID = 'rent-stabilized-registration-archive';
 
 function SheetsIcon() {
   return (
@@ -19,30 +27,58 @@ function DownloadIcon() {
   );
 }
 
-export default function RentStabilizedTable() {
+function RegistrationRow({ edition, latest = false }: { edition: Registration; latest?: boolean }) {
+  const links = registrationLinks(edition);
   return (
-    <div className="table-wrapper">
-      <table className={`data-table ${styles.table}`} aria-label="Rent stabilized building registrations by year">
-        <thead>
-          <tr><th scope="col">Year</th><th scope="col">Sheets</th><th scope="col">CSV</th><th scope="col">Source</th></tr>
-        </thead>
-        <tbody>
-          {REGISTRATIONS.map((edition, index) => {
-            const links = registrationLinks(edition);
-            return (
-              <tr key={edition.year} className={index === 0 ? styles.latest : undefined}>
-                <td className={styles.year}>
-                  {edition.year}
-                  {index === 0 && <span className={styles.badge}>Latest</span>}
-                </td>
-                <td><a className={styles.action} href={links.sheet} target="_blank" rel="noopener noreferrer" aria-label={`Open ${edition.year} registrations in Google Sheets`} title="Open Google Sheets"><SheetsIcon /></a></td>
-                <td><a className={styles.action} href={links.csv} aria-label={`Download ${edition.year} registrations CSV`} title="Download all boroughs as CSV"><DownloadIcon /></a></td>
-                <td><a className={`${styles.action} ${styles.source}`} href={links.source} target="_blank" rel="noopener noreferrer" aria-label={`View ${edition.year} original RGB source page`}>Source</a></td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+    <tr className={latest ? styles.latest : undefined}>
+      <td className={styles.year}>
+        {edition.year}
+        {latest && <span className={styles.badge}>Latest</span>}
+        {edition.note && <span className={styles.note} title={edition.noteDetail}>{edition.note}</span>}
+      </td>
+      <td><a className={styles.action} href={links.sheet} target="_blank" rel="noopener noreferrer" aria-label={`Open ${edition.year} registrations in Google Sheets`} title="Open Google Sheets"><SheetsIcon /></a></td>
+      <td><a className={styles.action} href={links.csv} aria-label={`Download ${edition.year} registrations CSV`} title="Download registrations as CSV"><DownloadIcon /></a></td>
+      <td><a className={`${styles.action} ${styles.source}`} href={links.source} target="_blank" rel="noopener noreferrer" aria-label={`View ${edition.year} original ${REGISTRATION_ORIGIN_LABELS[edition.origin]} source`} title={edition.originDetail || REGISTRATION_ORIGIN_LABELS[edition.origin]}><span className={styles.sourceLabel}>Source</span><span className={styles.origin} aria-hidden="true">{edition.origin}</span></a></td>
+    </tr>
+  );
+}
+
+export default function RentStabilizedTable() {
+  const [expanded, setExpanded] = useState(false);
+  const recent = REGISTRATIONS.slice(0, INITIAL_YEARS);
+  const archive = REGISTRATIONS.slice(INITIAL_YEARS);
+
+  return (
+    <>
+      <div className="table-wrapper">
+        <table className={`data-table ${styles.table}`} aria-label="Rent stabilized building registrations by year">
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Sheets</th><th scope="col">CSV</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            {recent.map((edition, index) => <RegistrationRow key={edition.year} edition={edition} latest={index === 0} />)}
+          </tbody>
+          {archive.length > 0 && (
+            <tbody id={ARCHIVE_ID} hidden={!expanded} className={archiveStyles.archive}>
+              {archive.map(edition => <RegistrationRow key={edition.year} edition={edition} />)}
+            </tbody>
+          )}
+        </table>
+      </div>
+      {archive.length > 0 && (
+        <button
+          type="button"
+          className={archiveStyles.toggle}
+          aria-expanded={expanded}
+          aria-controls={ARCHIVE_ID}
+          onClick={() => setExpanded(value => !value)}
+        >
+          {expanded ? 'Show less' : 'Show more'}
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" className={expanded ? archiveStyles.up : undefined}>
+            <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      )}
+    </>
   );
 }

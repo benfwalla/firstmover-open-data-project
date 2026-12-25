@@ -5,6 +5,8 @@ import type { Metadata } from 'next';
 import buildingsMetadata from './buildings-metadata.json';
 import RentStabilizedTable from './RentStabilizedTable';
 import MonthlyListingTable from './MonthlyListingTable';
+import { REGISTRATIONS, RENT_STABILIZED_ARCHIVE, missingRegistrationYears } from './rent-stabilized-data';
+import rentStyles from './RentStabilizedTable.module.css';
 
 export const metadata: Metadata = {
   title: 'Open Data · FirstMover Open Data Project',
@@ -128,6 +130,7 @@ const BUILDING_COLUMNS = [
 
 export default function OpenDataPage() {
   const buildingsUpdatedAt: string | null = buildingsMetadata.lastUpdated;
+  const missingRegistrationYearsList = missingRegistrationYears(REGISTRATIONS);
   const coverageNotes = monthlyData.flatMap((d) => {
     const note = d.note;
     return note ? [`${toDownloadName(d.file)}: ${note}`] : [];
@@ -302,11 +305,24 @@ export default function OpenDataPage() {
       <div id="rent-stabilized-buildings" className="tool-card" style={{ marginTop: '32px', scrollMarginTop: '88px' }}>
         <h3 className="tool-title">Rent Stabilized Buildings</h3>
         <p className="tool-description" style={{ marginBottom: '12px' }}>
-          The NYC Rent Guidelines Board publishes rent-stabilized building data across all five boroughs, but it lives in PDFs that are hard to work with. Our searchable sheets cover the 2023, 2024 and 2025 HCR registrations, with latitude/longitude where available. The latest edition is current as of October 2026.
+          The NYC Rent Guidelines Board (RGB) publishes rent-stabilized building data across all five boroughs. We have digitized available annual HCR registration records into searchable spreadsheets and CSVs, with coordinates where available. Address-only editions omit block, lot and building status fields.
         </p>
         <p className="tool-description" style={{ marginBottom: '20px' }}>
           The Rent Guidelines Board notes its data &ldquo;...do not indicate which apartments in these buildings are rent stabilized, but rather, only those buildings that contain at least one rent stabilized unit.&rdquo; This is a hobby project and is not affiliated with NYC.gov.
         </p>
+        {missingRegistrationYearsList.length > 0 && (
+          <p className="tool-description" style={{ marginBottom: '16px' }}>
+            Years not yet included: {missingRegistrationYearsList.join(', ')}. These are gaps in our archive, not evidence of a change in rent stabilization.
+          </p>
+        )}
+        <div style={{ marginBottom: '20px', textAlign: 'right' }}>
+          <a className={rentStyles.downloadAll} href={RENT_STABILIZED_ARCHIVE.url} aria-label="Download all rent stabilized building registrations as ZIP" download="firstmover-nyc-rent-stabilized-buildings.zip">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />
+            </svg>
+            Download All (.zip)
+          </a>
+        </div>
         <RentStabilizedTable />
       </div>
     </div>
