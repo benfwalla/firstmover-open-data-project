@@ -9,7 +9,6 @@ import {
   NeighborhoodMap,
 } from '@/components/mdx-components';
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import { AppDownloadCTA } from '@/components/AppDownloadCTA';
 import { MoveDatePlanner } from '@/components/MoveDatePlanner';
 import { RegistrationArchiveChart, RegistrationRevisionsChart, StabilizedStockFlowChart } from '@/components/RentStabilizationHistoryCharts';
@@ -159,29 +158,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <Content />
         </div>
 
-        <AppDownloadCTA />
-
-        {/* Footer Navigation */}
-        <div style={{
-          background: 'var(--light-gray)',
-          padding: '24px',
-          borderRadius: '12px',
-          marginTop: '48px',
-          textAlign: 'center'
-        }}>
-          <p style={{ margin: '0 0 4px 0', fontSize: '16px', fontWeight: 600 }}>
-            Get new posts in your inbox
-          </p>
-          <p style={{ margin: '0 0 16px 0', fontSize: '14px', color: '#666' }}>
-            Monthly updates on NYC rent trends and neighborhood data.
-          </p>
-          <Link href="/newsletter" className="cta-button" style={{ fontSize: '14px', padding: '10px 24px', background: 'var(--text)', marginRight: '12px' }}>
-            Subscribe
-          </Link>
-          <Link href="/blog" className="cta-button-secondary" style={{ fontSize: '14px', padding: '10px 24px' }}>
-            More Posts
-          </Link>
-        </div>
+        <AppDownloadCTA showBlogLinks />
       </div>
     </div>
   );
