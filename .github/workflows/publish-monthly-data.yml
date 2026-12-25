@@ -64,7 +64,7 @@ jobs:
 
       - name: Commit and publish changes
         run: |
-          git add public/data src/app/open-data/page.tsx
+          git add public/data 'src/app/(marketing)/open-data/page.tsx'
           if git diff --cached --quiet; then
             echo "Monthly data is already current"
             exit 0
@@ -104,7 +104,7 @@ jobs:
         run: |
           node --check scripts/publish-buildings.mjs
           node scripts/publish-buildings.mjs
-          git add public/data/buildings.csv src/app/open-data/buildings-metadata.json
+          git add public/data/buildings.csv 'src/app/(marketing)/open-data/buildings-metadata.json'
           git diff --cached --check
 
       - name: Publish Buildings CSV

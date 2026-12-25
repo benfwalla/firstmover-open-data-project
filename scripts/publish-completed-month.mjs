@@ -36,7 +36,7 @@ function countCsvRows(csvPath) {
 }
 
 function updateOpenDataPage(marketMonth, count) {
-  const pagePath = path.join(process.cwd(), 'src', 'app', 'open-data', 'page.tsx');
+  const pagePath = path.join(process.cwd(), 'src', 'app', '(marketing)', 'open-data', 'page.tsx');
   const source = fs.readFileSync(pagePath, 'utf8');
   const entry = `  { month: '${monthLabel(marketMonth)}', file: '${marketMonth}.csv', count: ${count} },`;
   const existingEntry = new RegExp(

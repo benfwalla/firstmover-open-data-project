@@ -73,7 +73,7 @@ async function main() {
 
   const csv = buildBuildingsCsv(rows);
   const dataPath = path.join('public', 'data', 'buildings.csv');
-  const metadataPath = path.join('src', 'app', 'open-data', 'buildings-metadata.json');
+  const metadataPath = path.join('src', 'app', '(marketing)', 'open-data', 'buildings-metadata.json');
   const metadata = { lastUpdated: new Date().toISOString(), rowCount: rows.length };
   fs.mkdirSync(path.dirname(dataPath), { recursive: true });
   fs.writeFileSync(dataPath, csv);

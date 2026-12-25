@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { REGISTRATIONS, RGB_BUILDING_LISTS, registrationLinks, missingRegistrationYears, RENT_STABILIZED_ARCHIVE } from '../src/app/open-data/rent-stabilized-data';
+import { REGISTRATIONS, RGB_BUILDING_LISTS, registrationLinks, missingRegistrationYears, RENT_STABILIZED_ARCHIVE } from '../src/app/(marketing)/open-data/rent-stabilized-data';
 
 test('registration editions are unique and ordered newest first; CSV targets the matching All tab', () => {
   const years = REGISTRATIONS.map(x => x.year);
