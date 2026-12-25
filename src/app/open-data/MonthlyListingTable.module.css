@@ -1,0 +1,29 @@
+.archive[hidden] {
+  display: none;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: 8px auto 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font: 600 14px/1.4 var(--font-body);
+}
+.toggle:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.up {
+  transform: rotate(180deg);
+}
