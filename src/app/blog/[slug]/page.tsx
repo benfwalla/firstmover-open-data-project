@@ -12,6 +12,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { AppDownloadCTA } from '@/components/AppDownloadCTA';
 import { MoveDatePlanner } from '@/components/MoveDatePlanner';
+import { RegistrationArchiveChart, RegistrationRevisionsChart, StabilizedStockFlowChart } from '@/components/RentStabilizationHistoryCharts';
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -66,6 +67,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     PriceTrendsChart,
     NeighborhoodMap,
     MoveDatePlanner,
+    RegistrationArchiveChart,
+    RegistrationRevisionsChart,
+    StabilizedStockFlowChart,
   });
 
   const articleJsonLd = {

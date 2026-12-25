@@ -1,0 +1,191 @@
+{
+  "editions": [
+    {
+      "year": 2002,
+      "records": 43213,
+      "kind": "foil",
+      "partial": false,
+      "coverage": "Citywide address list; 273 ZIP 10463 addresses have unresolved borough, no historical BLOCK/LOT or CITY columns",
+      "source": "https://github.com/clhenrick/dhcr-rent-stabilized-data/blob/master/xlsx/2002%20DHCR.xlsx",
+      "sourceSha256": "e1a16932feed44ce9324cd23aeb200e8c7fc1e58176c6fb76d5833d42bb43a53"
+    },
+    {
+      "year": 2005,
+      "records": 40416,
+      "kind": "foil",
+      "partial": false,
+      "coverage": "All five borough tabs; source author notes likely incomplete",
+      "source": "https://github.com/clhenrick/dhcr-rent-stabilized-data/blob/master/xlsx/2005%20DHCR.xlsx",
+      "sourceSha256": "b8b6aacff9defb4a3f224b5e21a33bed5b2116ac738b06252e44d1beaeae387f"
+    },
+    {
+      "year": 2007,
+      "records": 36637,
+      "kind": "rgb",
+      "partial": true,
+      "coverage": "PARTIAL: Manhattan, Brooklyn, Queens, Staten Island only; Bronx not recovered",
+      "source": "https://web.archive.org/web/20090223222834/http://www.housingnyc.com:80/html/resources/zip.html",
+      "sourceSha256": "02da2ee6a97c6f52b8bad9a20f9ac01f646588edf7cd54049d9df2be6efb5191"
+    },
+    {
+      "year": 2009,
+      "records": 42630,
+      "kind": "foil",
+      "partial": false,
+      "coverage": "Citywide (older workbook fields vary)",
+      "source": "https://github.com/clhenrick/dhcr-rent-stabilized-data/blob/master/xlsx/2009%20DHCR.xlsx",
+      "sourceSha256": "fdf2d7e1366827ca1c1363ce273133457bc4b5eb9ab02b83ba468fc095484bed"
+    },
+    {
+      "year": 2010,
+      "records": 42512,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20120208010645/http://nycrgb.org:80/html/resources/zip.html",
+      "sourceSha256": "7d1e6c0c536f879b172ec058c88d80ec9524c010ddb2214ef77b7ef9a8f2f273"
+    },
+    {
+      "year": 2011,
+      "records": 43066,
+      "kind": "foil",
+      "partial": false,
+      "coverage": "Citywide (older workbook fields vary)",
+      "source": "https://github.com/clhenrick/dhcr-rent-stabilized-data/blob/master/xlsx/2011%20DHCR.xlsx",
+      "sourceSha256": "ec0ea984c7c3cff9c968881250f485fef09d15c833d03ee88f5868b849e3bcb7"
+    },
+    {
+      "year": 2012,
+      "records": 44852,
+      "kind": "foil",
+      "partial": false,
+      "coverage": "Citywide (older workbook fields vary)",
+      "source": "https://github.com/clhenrick/dhcr-rent-stabilized-data/blob/master/xlsx/2012%20DHCR%20Bldg%20File.xlsx",
+      "sourceSha256": "c14c8c887404e578b86cf7b4aa2688ecaaf3e7f7d91e4fe2968d18d76ba80687"
+    },
+    {
+      "year": 2013,
+      "records": 44816,
+      "kind": "foil",
+      "partial": false,
+      "coverage": "Citywide (older workbook fields vary)",
+      "source": "https://github.com/clhenrick/dhcr-rent-stabilized-data/blob/master/xlsx/2013%20DHCR-5%20Boros.xlsx",
+      "sourceSha256": "c966ca72d6443db0f0eeab3dabf7631a3e77e0e47f20314ebc741fee2ac498a0"
+    },
+    {
+      "year": 2014,
+      "records": 44365,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20160102081651/http://www.nycrgb.org:80/html/resources/zip.html?",
+      "sourceSha256": "2d31bf1b14c17e2f4187acb86ff064ff4d9bf472964ac88df1d75524af6dcdff"
+    },
+    {
+      "year": 2015,
+      "records": 44578,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20170316083809/http://www.nycrgb.org/html/resources/zip.html",
+      "sourceSha256": "29c6db826614eefb19a7e72b99cb8a3a5fbd7121e0668658c28f86e38b00f8c1"
+    },
+    {
+      "year": 2016,
+      "records": 44798,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20171223195253/http://www1.nyc.gov:80/site/rentguidelinesboard/resources/rent-stabilized-building-lists.page",
+      "sourceSha256": "4efbc7f6d95f64dfb35f89b956a7beece5f054a9f631316ec28e2ae24629ac57"
+    },
+    {
+      "year": 2017,
+      "records": 45939,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20190602022725/https://www1.nyc.gov/site/rentguidelinesboard/resources/rent-stabilized-building-lists.page",
+      "sourceSha256": "e5a3284c20601ed5feb21b0c08176ea6ed1c4adfba097e5d14135d2cae4a1a88"
+    },
+    {
+      "year": 2018,
+      "records": 48408,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20200814023031/https://rentguidelinesboard.cityofnewyork.us/resources/rent-stabilized-building-lists/",
+      "sourceSha256": "f8d15fb4fa0261cd5b136a687e40c241050b340e49370abf09b3700240e1d463"
+    },
+    {
+      "year": 2019,
+      "records": 42946,
+      "kind": "hcr",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://hcr.ny.gov/system/files/documents/2021/05/rent-2020-annual-review-final.pdf#page=23",
+      "sourceSha256": "92c5387a524110e7770cb2a5f7a3f1319d4048d313c18aaa061ef0afeb010423"
+    },
+    {
+      "year": 2020,
+      "records": 44331,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20230101235326/https://rentguidelinesboard.cityofnewyork.us/resources/rent-stabilized-building-lists/",
+      "sourceSha256": "dba2780033a3d82b287ec91f6d99a00adfd059913aa85e2b164552b48fe8d1cf"
+    },
+    {
+      "year": 2021,
+      "records": 41213,
+      "kind": "hcr",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://hcr.ny.gov/system/files/documents/2022/12/rent-annual-report-2022_final.pdf#page=4",
+      "sourceSha256": "67f670ce4be3a2afc1c1fa614791829babf708ebc68bc987bea7238e22779755"
+    },
+    {
+      "year": 2022,
+      "records": 44777,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20231108183934/https://rentguidelinesboard.cityofnewyork.us/resources/rent-stabilized-building-lists/",
+      "sourceSha256": "a5c9703b02816b9665e408bc287e5deacf0d4bc5fc71baba2203844fcf5f6cff"
+    },
+    {
+      "year": 2023,
+      "records": 49119,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20250329200226/https://rentguidelinesboard.cityofnewyork.us/resources/rent-stabilized-building-lists/",
+      "sourceSha256": "d51ab561022492dfb954a7d3d46128fad18e4549e62d593c91d0bc5a0ddf888e"
+    },
+    {
+      "year": 2024,
+      "records": 52533,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://web.archive.org/web/20260313011527/https://rentguidelinesboard.cityofnewyork.us/resources/rent-stabilized-building-lists/",
+      "sourceSha256": "e5505d2fd64a586b00e27c50aab0f89fd9587d8cc852f3f7c02b04bdd89068a1"
+    },
+    {
+      "year": 2025,
+      "records": 53315,
+      "kind": "rgb",
+      "partial": false,
+      "coverage": "All five boroughs",
+      "source": "https://rentguidelinesboard.cityofnewyork.us/resources/rent-stabilized-building-lists/",
+      "sourceSha256": "a23acd13dec5a98be35cd4587b287d47d9ce09c4e0add6d54d22abc352fc38af"
+    }
+  ],
+  "unavailableYears": [
+    2003,
+    2004,
+    2006,
+    2008
+  ],
+  "totalEntries": 894464
+}
