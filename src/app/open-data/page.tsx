@@ -3,6 +3,7 @@ import DownloadAllButton from '@/components/DownloadAllButton';
 
 import type { Metadata } from 'next';
 import buildingsMetadata from './buildings-metadata.json';
+import RentStabilizedTable from './RentStabilizedTable';
 
 export const metadata: Metadata = {
   title: 'Open Data · FirstMover Open Data Project',
@@ -324,17 +325,7 @@ export default function OpenDataPage() {
         <p className="tool-description" style={{ marginBottom: '20px' }}>
           The Rent Guidelines Board notes its data &ldquo;...do not indicate which apartments in these buildings are rent stabilized, but rather, only those buildings that contain at least one rent stabilized unit.&rdquo; This is a hobby project and is not affiliated with NYC.gov.
         </p>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          <a href="https://docs.google.com/spreadsheets/d/1_Aij5qb-g_Clk_SL4K01gcoMYHSuFw5Wt-HHLbIdYfk/edit" target="_blank" rel="noopener noreferrer" className="cta-button" style={{ fontSize: '14px', padding: '10px 24px', background: 'var(--text)' }}>
-            2025 registrations <span style={{ fontSize: '13px', color: 'white' }}>↗</span>
-          </a>
-          <a href="https://docs.google.com/spreadsheets/d/1Ix3L6cHrnYKZjHbEzD0vM1BFU3PyoIYhXhun0uv4Tz8/edit" target="_blank" rel="noopener noreferrer" className="cta-button" style={{ fontSize: '14px', padding: '10px 24px', background: 'var(--text)' }}>
-            2024 registrations <span style={{ fontSize: '13px', color: 'white' }}>↗</span>
-          </a>
-          <a href="https://docs.google.com/spreadsheets/d/1_yUjWl9Z1z6T_8oRqXscOU6KFV25ECYgVO69lORFyxI/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" className="cta-button" style={{ fontSize: '14px', padding: '10px 24px', background: 'var(--text)' }}>
-            2023 registrations <span style={{ fontSize: '13px', color: 'white' }}>↗</span>
-          </a>
-        </div>
+        <RentStabilizedTable />
       </div>
     </div>
   );

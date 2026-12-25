@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, lastModified: new Date() },
     { url: `${baseUrl}/open`, lastModified: new Date() },
     { url: `${baseUrl}/open-data`, lastModified: new Date() },
+    { url: `${baseUrl}/open-data/rent-stabilized-sources`, lastModified: new Date() },
     { url: `${baseUrl}/reports`, lastModified: new Date() },
     { url: `${baseUrl}/resources`, lastModified: new Date() },
     { url: `${baseUrl}/newsletter`, lastModified: new Date() },
