@@ -7,18 +7,18 @@ tags: [rent-stabilization, nyc, open-data, housing, market-data]
 readTime: "6 min read"
 faq:
   - q: "Does a building on NYC's rent-stabilized building list mean every apartment is stabilized?"
-    a: "No. The Rent Guidelines Board lists buildings containing at least one rent-stabilized apartment. Each apartment's status must be checked separately with NYS Homes and Community Renewal."
+    a: "No. The Rent Guidelines Board lists buildings that may contain rent-stabilized apartments. A building can have both stabilized and unregulated apartments. Each apartment's status must be checked separately."
   - q: "Why are some addresses missing from the historical rent-stabilized building lists?"
     a: "The public lists reflect owner registrations and the data available at publication. Owners may file late or fail to register, addresses may change, and some historical editions and fields are missing. Absence from the list is not proof of deregulation."
   - q: "How can I check whether my NYC apartment is rent stabilized?"
-    a: "Start by searching your building address, then request your apartment's rent history or ask NYS Homes and Community Renewal to determine its status."
+    a: "Start by searching your building address and asking about the specific apartment. If you are the current tenant, request your apartment's rent history from NYS Homes and Community Renewal."
 ---
 
-If you're looking for a rent-stabilized apartment in New York City, the state publishes lists of buildings that may contain one. The lists are a useful starting point, but most editions are locked away in PDFs, one for each borough. Finding older versions is even harder.
+If you're looking for a rent-stabilized apartment in New York City, the city's [Rent Guidelines Board (RGB) publishes lists of buildings](https://rentguidelinesboard.cityofnewyork.us/resources/rent-stabilized-building-lists/) that may contain one, based on registrations with New York State Homes and Community Renewal (HCR). Most editions are split into five borough PDFs, and older versions are hard to find. A listed building can contain both stabilized and unregulated apartments.
 
 We collected and cleaned the editions we could find for the [FirstMover Open Data Project](/open-data#rent-stabilized-buildings). All 20 are free to download or search in Google Sheets. They span the 2002 to 2025 registration years, with every year from 2009 onward.
 
-As we looked through the records, we wanted to understand why the counts change so much from one year to the next. Part of the answer is New York's rent laws and housing construction. The other part is how the state collects the data.
+The number of entries varies from year to year, but the building lists alone can't tell us why. To understand what changed, we compared them with two other sources: the state's apartment registration counts and the city's estimates of apartments entering and leaving rent stabilization.
 
 ## What we found in the historical records
 
@@ -26,25 +26,25 @@ The archive contains **894,464 address entries across 20 editions**. Many buildi
 
 <RegistrationArchiveChart />
 
-The sources include original Rent Guidelines Board (RGB) PDFs, older spreadsheets obtained from New York State through a [2014 public records request](https://github.com/clhenrick/dhcr-rent-stabilized-data), and official address lists compiled by New York State Homes and Community Renewal (HCR). We found only four boroughs for 2007. We couldn't recover editions for 2003, 2004, 2006 or 2008.
+The sources include original RGB PDFs, older spreadsheets obtained from New York State through a [2014 public records request](https://github.com/clhenrick/dhcr-rent-stabilized-data), and official address lists compiled by HCR. We found only four boroughs for 2007. We couldn't recover editions for 2003, 2004, 2006 or 2008.
 
-The 2019 and 2021 editions are different, too. We couldn't find the corresponding RGB PDFs, but HCR published [2019](https://hcr.ny.gov/system/files/documents/2020/12/hcr_rentreg_bldg_supportingdata_2019.csv) and [2021](https://hcr.ny.gov/system/files/documents/2023/01/hcr_rentreg_bldg_supportingdata_2021.csv) address files with its annual reports. Those files don't have block, lot or building status fields. We left the missing columns blank. Some older sources also have incomplete tax-lot data, and the 2025 PDFs themselves contain date-like house numbers that we've kept as published.
+The 2019 and 2021 editions are different, too. We couldn't find the corresponding RGB PDFs, but HCR published [2019](https://hcr.ny.gov/system/files/documents/2020/12/hcr_rentreg_bldg_supportingdata_2019.csv) and [2021](https://hcr.ny.gov/system/files/documents/2023/01/hcr_rentreg_bldg_supportingdata_2021.csv) address files with its annual reports. Those files don't have block, lot or building status fields. We left the missing columns blank. Some older sources also have incomplete tax-lot data.
 
-These differences mean the number of rows is not directly comparable across every year. For the history of rent stabilization, we need to look at how many apartments owners register and how many apartments enter and leave the program.
+Because the records differ in format and coverage, their address counts aren't directly comparable across all years. The state's apartment registration figures provide a better starting point.
 
-## Why registrations dropped, and then caught up
+## Why the registration numbers changed
 
-In June 2019, New York State passed the [Housing Stability and Tenant Protection Act](https://rentguidelinesboard.cityofnewyork.us/resources/faqs/deregulation/). It ended high-rent and high-income deregulation, two longstanding ways apartments could leave rent stabilization.
+Before 2019, landlords could remove certain apartments from stabilization when the rent or tenant income crossed specified thresholds. In June 2019, New York State passed the [Housing Stability and Tenant Protection Act](https://rentguidelinesboard.cityofnewyork.us/resources/faqs/deregulation/), ending those paths to deregulation.
 
 Yet in the years that followed, thousands of apartments disappeared from the registration records. [THE CITY and JustFix](https://projects.thecity.nyc/rent-stabilized-map/) tracked buildings reporting fewer stabilized apartments despite the new law. Their reporting documented the problem of owners failing to register apartments, including some cases where they rented stabilized apartments at market rates.
 
-In December 2023, Governor Kathy Hochul signed a state law strengthening penalties for late registration. Starting with the 2024 cycle, owners who failed to file faced fines of up to $500 per unregistered apartment per month after notice. [THE CITY reported in 2024](https://patch.com/new-york/new-york-city/landlords-register-tens-thousands-more-rent-regulated-apartments-under-threat) that nearly 919,500 apartments statewide had been registered by that point in the cycle, compared with roughly 750,000 to 800,000 on-time filings in recent years.
-
-There's a clear example in the state's own reports. In its 2022 annual report, HCR counted 856,101 registered rent-stabilized apartments in NYC for 2021. By the 2024 report, the count for that same registration year had risen to 933,887. That's 77,786 additional registrations for a year that had already ended.
+There's a striking example in the state's own reports. In its [2022 report](https://hcr.ny.gov/system/files/documents/2023/01/key-metrics-of-the-rent-regulated-system-2022.pdf#page=2), HCR counted 856,101 registered rent-stabilized apartments in NYC for 2021. By the [2024 report](https://hcr.ny.gov/system/files/documents/2024/12/ora-rent-annual-report-2024-241231.pdf#page=5), the count for that same registration year had risen to 933,887. Those 77,786 additional records describe 2021, not new apartments built since then.
 
 <RegistrationRevisionsChart />
 
-HCR's [2025 annual report](https://hcr.ny.gov/system/files/documents/2025/12/ora_2025-annual-report_final.pdf#page=11) says the agency identified more than 17,000 noncompliant buildings and brought over 13,000 of them, covering 205,000 apartments, into compliance across the state. The increased penalties and enforcement help explain why more units are showing up in recent registration records. They don't tell us how many apartments were illegally deregulated or how many new apartments were built.
+In December 2023, Governor Kathy Hochul signed a law strengthening penalties for failing to register. Starting in 2024, owners who failed to file faced fines of up to $500 per unregistered apartment per month after notice. [THE CITY reported in August 2024](https://patch.com/new-york/new-york-city/landlords-register-tens-thousands-more-rent-regulated-apartments-under-threat) that approximately 919,500 apartments statewide had already been registered that year, compared with roughly 750,000 to 800,000 on-time filings in recent years.
+
+HCR's [2025 annual report](https://hcr.ny.gov/system/files/documents/2025/12/ora_2025-annual-report_final.pdf#page=11) says the agency identified more than 17,000 noncompliant buildings and brought over 13,000 of them, covering 205,000 apartments, into compliance across the state. Stronger enforcement helps explain why more apartments are appearing in registration records. We can't attribute every historical revision to the new law, or infer from these figures alone how many apartments entered or left stabilization.
 
 ## More apartments entered stabilization in 2025
 
@@ -52,31 +52,31 @@ Registration counts are only part of the story. The [Rent Guidelines Board's ann
 
 <StabilizedStockFlowChart />
 
-In 2025, the board estimated that 32,745 apartments entered stabilization and 11,464 left, for a net gain of 21,281. That was the largest annual net gain since the board began compiling yearly figures in 2003.
+In 2025, the board estimated that 32,745 apartments entered stabilization and at least 11,464 left, for an estimated net gain of 21,281. That was the largest annual net gain since the board began compiling yearly figures in 2003.
 
-The main reason was tax incentives for housing construction. The older 421-a program accounted for 29,456 additions, and its replacement, [485-x](https://www.nyc.gov/site/hpd/services-and-information/tax-incentives-485-x.page), enacted in April 2024, accounted for another 1,203. Together they explain 94% of measured additions in 2025. Developers receive property tax breaks in exchange for meeting requirements that can include making apartments rent-stabilized. The original 421-a program stopped accepting new construction starts in 2022, but projects already underway have continued to open.
+The main reason was tax incentives for housing construction. The older 421-a program accounted for 29,456 additions, and its replacement, [485-x](https://www.nyc.gov/site/hpd/services-and-information/tax-incentives-485-x.page), enacted in April 2024, accounted for another 1,203. Together they explain 94% of measured additions in 2025. Both programs offer property tax breaks in exchange for meeting housing requirements. Under 485-x, qualifying affordable apartments remain rent-stabilized permanently. The older 421-a program expired for new projects in June 2022, but eligible projects already underway can still receive benefits.
 
-Rent stabilization has other routes in and out. Some apartments leave when tax benefits expire, buildings convert to co-ops or condos, or other legal exemptions apply. In 2025, expiration of 421-a benefits alone accounted for 2,708 of the board's measured subtractions. The report tracks observable changes, so its net figure is an estimate rather than a complete tally of the city's stabilized housing.
+Rent stabilization has other routes in and out. Some apartments leave when tax benefits expire, buildings convert to co-ops or condos, or other legal exemptions apply. Expiration of a tax benefit does not [automatically end stabilization](https://rentguidelinesboard.cityofnewyork.us/resources/faqs/tax-abatements-exemptions/) in every apartment. In 2025, expiration of 421-a benefits alone accounted for 2,708 of the board's measured subtractions. The report tracks observable changes, so its net figure is an estimate rather than a complete tally of the city's stabilized housing.
 
 ## Where Mamdani fits in
 
-Most of the change in our archive predates Mayor Zohran Mamdani's administration. In particular, the latest list covers 2025 registrations filed through October 2026, and the state laws affecting those records were already in place when he took office.
+The latest building list covers the 2025 registration year and was compiled as of October 2026. The 2025 changes in the housing stock and the state laws discussed above predate Mayor Zohran Mamdani's administration, which began in January 2026.
 
 Mamdani's agenda matters for renters now. On June 25, 2026, the independent Rent Guidelines Board [voted to freeze rent increases](https://rentguidelinesboard.cityofnewyork.us/adopted-summary-of-guidelines-2026-27/) on both one- and two-year rent-stabilized apartment leases beginning between October 1, 2026 and September 30, 2027. [NY1 covered the vote](https://ny1.com/nyc/all-boroughs/news/2026/06/25/nyc-rent-guidelines-board-final-vote), which fulfilled a central campaign promise. The freeze applies to the guideline rent adjustment on those leases; it does not apply to market-rate apartments.
 
-His administration's [Block by Block housing plan](https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-releases--block-by-block--the-housing-plan-for-a-n) also sets out a ten-year goal to build 200,000 affordable homes and preserve another 200,000. Those are targets, not completed apartments. Future editions of the data will help us track changes, but it's too early to measure the plan's effect on the stabilized housing stock.
+His administration's [Block by Block housing plan](https://www.nyc.gov/mayors-office/news/2026/05/mayor-mamdani-releases--block-by-block--the-housing-plan-for-a-n) also sets out a ten-year goal to build 200,000 affordable homes and preserve another 200,000. Those are targets, not completed apartments. Future editions may show changes in the registration records, but it's too early to measure the plan's effect on the stabilized housing stock.
 
 ## What this means if you're apartment hunting
 
-Even with more stabilized apartments in the city, they aren't easy to find. The [2023 New York City Housing and Vacancy Survey](https://www.nyc.gov/assets/hpd/downloads/pdfs/about/2023%20NYCHVS%20Selected%20Initial%20Findings.pdf#page=29) found that the city's rent-stabilized rental vacancy rate was just 0.98%. The [city comptroller's December 2026 report](https://comptroller.nyc.gov/reports/state-of-the-citys-economy-finances/) says the market remains tight. A registered apartment is very often somebody's existing home, not a place available to rent.
+Even with more stabilized apartments in the city, they aren't easy to find. The [2023 New York City Housing and Vacancy Survey](https://www.nyc.gov/assets/hpd/downloads/pdfs/about/2023%20NYCHVS%20Selected%20Initial%20Findings.pdf#page=29) found that the city's rent-stabilized rental vacancy rate was just 0.98%, meaning fewer than one in 100 stabilized rentals in the survey were vacant and available for rent. The [city comptroller's December 2026 report](https://comptroller.nyc.gov/reports/state-of-the-citys-economy-finances/) says the market remains tight. Most registered apartments are already somebody's home.
 
-Rent stabilization also doesn't mean a low starting rent. An apartment that's stabilized under a tax incentive could be listed at a price similar to other new construction nearby. What matters to a renter is the legal rent for that particular unit and the protections attached to it, including limits on increases and renewal rights.
+Rent stabilization also doesn't mean a low starting rent. The RGB [reported](https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2026/12/HNYC-2026.pdf#page=125) a median registered legal rent of $2,992 for 421-a stabilized apartments in 2025. That's a legal rent figure, not the median asking rent on the market. What matters to a renter is the legal rent for that particular unit and the protections attached to it, including limits on increases and renewal rights.
 
-Here's how we'd use the data:
+Here's how we'd use the archive:
 
 1. **Start with the building.** Search its address in the [historical registration archive](/open-data#rent-stabilized-buildings). Try older editions if the address is missing from the latest one, and look up the building in [HPD Online](https://hpdonline.nyc.gov/hpdonline/). A missing address doesn't establish that every unit is unregulated.
 2. **Ask about the specific apartment.** Ask the broker or landlord whether the unit is rent-stabilized and request the Rent Stabilization Lease Rider before signing. HCR's [lease rider fact sheet](https://hcr.ny.gov/system/files/documents/2020/10/fact-sheet-02-10-2020_0.pdf) explains the requirement and what the rider contains. For a newer building, ask whether stabilization is tied to a tax benefit, and when that benefit expires.
 3. **Verify after moving in.** As the current tenant, you can [request your apartment's rent history from HCR](https://portal.hcr.ny.gov/app/ask). If something doesn't add up, the city's [Tenant Helpline](https://www.nyc.gov/site/mayorspeu/programs/rent-stabilization.page) can help you figure out the next steps. Call 311 and ask for the Tenant Helpline.
-4. **Search beyond individual listings.** If your household meets the income requirements, apply through [NYC Housing Connect](https://housingconnect.nyc.gov/PublicWeb/) for affordable apartments, including newly built units and re-rentals.
+4. **Check NYC Housing Connect, too.** If your household meets the income requirements, apply through [NYC Housing Connect](https://housingconnect.nyc.gov/PublicWeb/) for affordable apartments, including newly built units and re-rentals.
 
 We built the archive to make these public records easier to use. If you find an older official edition or a discrepancy, [send us a note](mailto:support@firstmovernyc.com).
