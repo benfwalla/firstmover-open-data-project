@@ -283,8 +283,8 @@ function LandingFooter() {
         <div className="landing-footer-inner">
           <span className="landing-footer-copy">&copy; FirstMover 2026</span>
           <div className="landing-footer-legal">
-            <a href="/privacy.html" className="landing-footer-link">Privacy Policy</a>
-            <a href="/terms.html" className="landing-footer-link">Terms &amp; Conditions</a>
+            <a href="/privacy" className="landing-footer-link">Privacy Policy</a>
+            <a href="/terms" className="landing-footer-link">Terms &amp; Conditions</a>
           </div>
           <div className="landing-footer-right">
             <a href="mailto:support@firstmovernyc.com" className="landing-footer-link">support@firstmovernyc.com</a>
