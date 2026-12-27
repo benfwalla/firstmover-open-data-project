@@ -3109,6 +3109,14 @@ body:has(.landing-page) { background: var(--bg); }
   text-decoration: none;
 }
 
+.landing-footer-legal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
 .landing-footer-right {
   display: flex;
   align-items: center;
