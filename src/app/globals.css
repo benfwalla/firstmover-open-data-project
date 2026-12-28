@@ -3447,3 +3447,24 @@ body:has(.landing-page) { background: var(--bg); }
   .forecaster-compact-metric strong { font-size: 38px; }
   .forecaster-compact-footer { padding: 2px 18px 8px; }
 }
+
+.forecaster-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.forecaster-share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: 600 14px/1.4 var(--font-body);
+  cursor: pointer;
+  padding: 0 4px;
+}
+.forecaster-share-button:hover { text-decoration: underline; }
+.forecaster-share-button:focus-visible { outline: 2px solid #0043cb; outline-offset: 3px; border-radius: 4px; }
