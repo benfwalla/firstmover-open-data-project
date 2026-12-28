@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { getAppStoreUrl } from '@/lib/app-store-links';
+import { recordAppStoreClick } from '@/components/landing/TrackedAppStoreLink';
 
 type Category = 'all' | 'tools' | 'search' | 'research' | 'guides';
 
@@ -26,6 +28,12 @@ interface Resource {
 
 const resources: Resource[] = [
   // Tools (our interactive stuff)
+  {
+    title: 'Apartment Listing Forecaster',
+    description: 'See how often apartments match your budget and neighborhoods.',
+    href: '/tools/notification-forecast',
+    category: 'tools',
+  },
   {
     title: 'Find Your Neighborhood',
     description: 'Enter your budget, lifestyle, and commute, and we\'ll recommend the perfect neighborhoods.',
@@ -64,7 +72,7 @@ const resources: Resource[] = [
   {
     title: 'FirstMover',
     description: 'Instant push notifications when new NYC rental listings match your search.',
-    href: 'https://apps.apple.com/us/app/firstmover/id6740444528',
+    href: getAppStoreUrl('resources'),
     external: true,
     category: 'search',
   },
@@ -113,6 +121,12 @@ const resources: Resource[] = [
     category: 'research',
   },
   // Guides & Advice & Checklists
+  {
+    title: 'Set Up StreetEasy Alerts',
+    description: 'Start with free saved searches, then decide if faster alerts are worth it.',
+    href: '/blog/streeteasy-isnt-enough',
+    category: 'guides',
+  },
   {
     title: 'NYC Apartment Hunting Checklist',
     description: 'Exhaustive checklist from r/AskNYC (313 upvotes) covering building checks, unit checks, location checks, bugs, water pressure, violations, and more.',
@@ -211,7 +225,7 @@ export default function ResourcesPage() {
           }
 
           return r.external ? (
-            <a key={r.title} href={r.href} target="_blank" rel="noopener noreferrer" className="tool-card">
+            <a key={r.title} href={r.href} target="_blank" rel="noopener noreferrer" className="tool-card" onClick={r.title === 'FirstMover' ? () => recordAppStoreClick('resources') : undefined}>
               {inner}
             </a>
           ) : (

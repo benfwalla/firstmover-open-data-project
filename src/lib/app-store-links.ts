@@ -1,5 +1,5 @@
 export const APP_STORE_URL = 'https://apps.apple.com/app/id6740444528';
-export type AppStorePlacement = 'navigation' | 'hero' | 'footer' | 'forecaster' | 'move_date_planner' | 'neighborhood_stats' | 'neighborhood_quiz' | 'neighborhood_footer' | 'blog_footer';
+export type AppStorePlacement = 'navigation' | 'hero' | 'footer' | 'forecaster' | 'move_date_planner' | 'neighborhood_stats' | 'neighborhood_quiz' | 'neighborhood_footer' | 'blog_footer' | 'resources';
 
 // Add Apple-issued campaign URLs here after the App Store Connect campaign
 // provider token is verified. Until then all placements use the normal product page.
