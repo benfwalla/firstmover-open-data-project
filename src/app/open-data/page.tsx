@@ -175,11 +175,54 @@ export default function OpenDataPage() {
     })),
   };
 
+  const archiveYears = RENT_STABILIZED_ARCHIVE.years;
+  const archiveFirstYear = Math.min(...archiveYears);
+  const archiveLastYear = Math.max(...archiveYears);
+  const archiveMissingYears = missingRegistrationYears(archiveYears.map(year => ({ year })));
+  const archivePartialEditions = REGISTRATIONS.filter(edition =>
+    archiveYears.some(year => year === edition.year) && edition.coverage?.startsWith('PARTIAL:'),
+  ).map(edition => `${edition.year}: ${edition.coverage!.replace('PARTIAL: ', '')}.`);
+  const rentStabilizedJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    '@id': 'https://www.firstmovernyc.com/open-data#rent-stabilized-buildings',
+    name: 'NYC Rent-Stabilized Building Registration Archive',
+    description: [
+      `FirstMover's cleaned archive of ${archiveYears.length} NYC building registration editions from ${archiveFirstYear} to ${archiveLastYear}, compiled from NYC Rent Guidelines Board and NYS Homes and Community Renewal records, including records obtained through public records requests.`,
+      archiveMissingYears.length ? `Missing editions: ${archiveMissingYears.join(', ')}.` : '',
+      ...archivePartialEditions,
+      'Records describe address entries, not unique buildings or unit-level stabilization. Some editions are address-only.',
+    ].filter(Boolean).join(' '),
+    url: 'https://www.firstmovernyc.com/open-data#rent-stabilized-buildings',
+    publisher: {
+      '@type': 'Organization',
+      name: 'FirstMover',
+      url: 'https://www.firstmovernyc.com',
+    },
+    citation: 'https://www.firstmovernyc.com/open-data/rent-stabilized-sources',
+    isAccessibleForFree: true,
+    temporalCoverage: `${archiveFirstYear}/${archiveLastYear}`,
+    spatialCoverage: {
+      '@type': 'Place',
+      name: 'New York City, NY',
+    },
+    distribution: {
+      '@type': 'DataDownload',
+      name: 'All registration editions and source manifest',
+      contentUrl: RENT_STABILIZED_ARCHIVE.url,
+      encodingFormat: 'application/zip',
+    },
+  };
+
   return (
     <div className="publication-section narrow">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(rentStabilizedJsonLd).replace(/</g, '\\u003c') }}
       />
       <div className="section-header" style={{ marginBottom: '48px' }}>
         <h1 className="section-title" style={{ fontSize: '40px' }}>Open Data</h1>
