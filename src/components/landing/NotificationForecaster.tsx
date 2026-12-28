@@ -1,12 +1,13 @@
 'use client';
 
-import { FormEvent, KeyboardEvent, useMemo, useState } from 'react';
-import { Check, MagnifyingGlass, X } from '@phosphor-icons/react';
+import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { Check, MagnifyingGlass, ShareNetwork, X } from '@phosphor-icons/react';
 import neighborhoodData from '@/data/forecaster-neighborhoods.json';
 import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
 import { trackEvent } from '@/lib/analytics';
 import type { ForecastCriteria, ForecastResult } from '@/lib/forecast';
 import { formatCalendarDayAverage, forecastPriceDefaults } from '@/lib/forecast-presentation';
+import { forecastSharePath, parseForecastShare, type SharedForecast } from '@/lib/forecast-share';
 
 type Neighborhood = {
   id: number;
@@ -80,6 +81,52 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
   const [hasForecast, setHasForecast] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [shareLabel, setShareLabel] = useState('Share search');
+  const restored = useRef(false);
+
+  useEffect(() => {
+    if (compact || restored.current) return;
+    restored.current = true;
+    const shared = parseForecastShare(window.location.hash);
+    if (!shared) return;
+    setSelectedIds(shared.ids);
+    setMinPrice(String(shared.minPrice));
+    setMaxPrice(String(shared.maxPrice));
+    setSelectedBedrooms(shared.bedrooms);
+    setMinBathroom(shared.minBathroom);
+    try { trackEvent('forecast_prefill_opened', { share_entry: shared.via }); } catch {}
+    // Do not run a forecast automatically: a recipient decides whether to
+    // query the market. The public share does not serialize cached results.
+  }, [compact]);
+
+  const shareCriteria: SharedForecast = {
+    ids: selectedIds, minPrice: Number(minPrice), maxPrice: Number(maxPrice),
+    bedrooms: selectedBedrooms, minBathroom,
+  };
+
+  const shareForecast = async () => {
+    if (!hasForecast || !result) return;
+    const url = new URL(forecastSharePath(shareCriteria, 'share'), window.location.origin).toString();
+    try {
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title: 'NYC apartment search', url });
+          setShareLabel('Share search');
+          try { trackEvent('forecast_share_completed', { method: 'native' }); } catch {}
+          return;
+        } catch (error) {
+          if (error instanceof Error && error.name === 'AbortError') return;
+          // If native sharing is unavailable for this URL, try the clipboard.
+        }
+      }
+      await navigator.clipboard.writeText(url);
+      setShareLabel('Link copied');
+      try { trackEvent('forecast_share_completed', { method: 'copy' }); } catch {}
+    } catch {
+      setShareLabel('Copy failed — retry');
+    }
+  };
+
 
   const selectedNeighborhoods = useMemo(
     () => selectedIds.flatMap((id) => neighborhoodById.get(id) || []),
@@ -149,6 +196,7 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
     event.preventDefault();
     setError('');
     setHasForecast(false);
+    setShareLabel('Share search');
 
     const parsedMinPrice = Number(minPrice);
     const parsedMaxPrice = Number(maxPrice);
@@ -512,12 +560,17 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
           {showAppStoreLink && hasForecast && result && (
             <TrackedAppStoreLink className="forecaster-compact-alerts" placement="forecaster" label="Get alerts" />
           )}
-          <a className="forecaster-compact-compare" href="/tools/notification-forecast">Compare searches <span aria-hidden="true">→</span></a>
+          <a className="forecaster-compact-compare" href={hasForecast && result ? forecastSharePath(shareCriteria, 'compare') : "/tools/notification-forecast"}>Compare searches <span aria-hidden="true">→</span></a>
         </div>
       ) : showAppStoreLink && hasForecast && result && (
         <div style={{ padding: '20px 24px' }}>
           <p style={{ marginBottom: '12px' }}>Want to know when the next match comes up?</p>
-          <TrackedAppStoreLink className="cta-button" placement="forecaster" label="Get FirstMover alerts" />
+          <div className="forecaster-share-actions">
+            <TrackedAppStoreLink className="cta-button" placement="forecaster" label="Get FirstMover alerts" />
+            <button type="button" className="forecaster-share-button" onClick={shareForecast}>
+              <ShareNetwork size={16} aria-hidden="true" /> <span aria-live="polite">{shareLabel}</span>
+            </button>
+          </div>
         </div>
       )}
     </div>
