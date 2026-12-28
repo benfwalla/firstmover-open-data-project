@@ -124,7 +124,7 @@ function HeroSection() {
 
         <p className="landing-hero-sub">
           Beat the rush. Get listings the moment they go live.<br />
-          Free trial, then $30 lifetime.
+          $29.99 lifetime or $19.99/month (3-day trial if eligible).
         </p>
       </div>
     </HeroMotion>
