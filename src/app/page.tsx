@@ -3,8 +3,8 @@ import { LandingPage } from '@/components/landing/LandingPage';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'FirstMover · Get StreetEasy Notifications Before Anyone Else',
-  description: 'Beat the rush. Get new NYC rental listings the moment they go live on StreetEasy, for $30 lifetime. Real-time alerts, instant notifications, first-mover advantage.',
+  title: 'FirstMover: NYC Rental Alerts | StreetEasy Listing Notifications',
+  description: 'Get push notifications for new NYC apartment listings that match your search. See how often rentals match your criteria with our free listing forecaster. Available on iPhone.',
   alternates: { canonical: '/' },
   openGraph: {
     url: '/',
