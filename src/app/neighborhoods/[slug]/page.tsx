@@ -18,6 +18,7 @@ import { formatPrice } from '@/lib/utils';
 import { AppDownloadCTA } from '@/components/AppDownloadCTA';
 import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
 import { neighborhoodSearchCopy, rentAnswer, snapshotDateLabel } from '@/lib/neighborhood-seo';
+import { neighborhoodForecastPath } from '@/lib/forecast-share';
 
 export async function generateStaticParams() {
   return getAllNeighborhoodSlugs().map((slug) => ({ slug }));
@@ -201,7 +202,7 @@ export default async function NeighborhoodPage({
           {rentData!.snapshot_at && <p className="neighborhood-section-desc">30-day capture snapshot ending {snapshotDateLabel(rentData!.snapshot_at)} (New York time).</p>}
           {answer && <p className="neighborhood-section-desc">{answer}</p>}
           {!answer && <p className="neighborhood-section-desc">There are not enough recent records by bedroom size for a reliable comparison. See the available sample counts below.</p>}
-          <p className="neighborhood-section-desc">Compare your budget and nearby neighborhoods with the <Link href="/tools/notification-forecast">listing forecaster</Link>. Want to catch the next match?</p>
+          <p className="neighborhood-section-desc">Compare your budget and nearby neighborhoods with the <Link href={neighborhoodForecastPath(slug)}>listing forecaster</Link>. Want to catch the next match?</p>
           <TrackedAppStoreLink className="cta-button" placement="neighborhood_stats" label="Set up listing alerts" />
         </section>
       )}

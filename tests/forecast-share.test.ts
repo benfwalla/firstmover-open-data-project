@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import neighborhoodData from '../src/data/forecaster-neighborhoods.json';
-import { forecastSharePath, parseForecastShare } from '../src/lib/forecast-share';
+import { forecastSharePath, parseForecastShare, neighborhoodForecastPath } from '../src/lib/forecast-share';
 const selected = neighborhoodData.filter(n=>['Kips Bay','East Village'].includes(n.name)).map(n=>n.id);
 const criteria={ids:selected,minPrice:2900,maxPrice:4400,bedrooms:[0,1],minBathroom:1.5};
 test('share restores exact selections without URL query, account or cached result',()=>{
@@ -21,4 +21,15 @@ test('rejects malformed, unsupported, invalid and oversized inputs',()=>{
   expect(parseForecastShare(hash({})+'&email=test')).toBeNull();
   expect(parseForecastShare(hash({}).replace('fm=1','fm=2'))).toBeNull();
   expect(parseForecastShare('#'+'a'.repeat(2501))).toBeNull();
+});
+
+test('neighborhood handoff seeds only the named neighborhood with neutral editable defaults',()=>{
+  for (const [slug,id] of [['west-village',157],['upper-east-side',140]] as const) {
+    const url=new URL(neighborhoodForecastPath(slug),'https://example.com');
+    expect(url.pathname).toBe('/tools/notification-forecast');
+    expect(url.search).toBe('');
+    expect(parseForecastShare(url.hash)).toEqual({ids:[id],minPrice:2500,maxPrice:5000,bedrooms:[],minBathroom:0,via:'neighborhood'});
+  }
+  expect(neighborhoodForecastPath('east-village')).toBe('/tools/notification-forecast');
+  expect(neighborhoodForecastPath('not-a-neighborhood')).toBe('/tools/notification-forecast');
 });
