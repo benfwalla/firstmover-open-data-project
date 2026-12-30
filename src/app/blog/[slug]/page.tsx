@@ -1,5 +1,6 @@
 import { compileMDXContent } from '@/lib/mdx';
 import { getPostBySlug, getAllSlugs } from '@/lib/content';
+import { blogDateLabel, formatBlogDate } from '@/lib/blog-date';
 import {
   StatCards,
   DataTable,
@@ -71,6 +72,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     StabilizedStockFlowChart,
   });
 
+  const visibleDate = blogDateLabel(post.frontmatter.date, post.frontmatter.updatedAt);
+
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -136,14 +139,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             fontSize: '14px',
             color: '#888',
             display: 'flex',
-            gap: '16px',
+            gap: '8px',
+            flexWrap: 'wrap',
             marginTop: '16px'
           }}>
-            <span>{new Date(post.frontmatter.date).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric'
-            })}</span>
+            <time dateTime={visibleDate.date}>{visibleDate.updated ? 'Updated ' : ''}{formatBlogDate(visibleDate.date)}</time>
             {post.frontmatter.readTime && (
               <>
                 <span>•</span>
