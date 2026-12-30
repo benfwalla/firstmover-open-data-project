@@ -7,7 +7,7 @@ import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
 import { trackEvent } from '@/lib/analytics';
 import type { ForecastCriteria, ForecastResult } from '@/lib/forecast';
 import { formatCalendarDayAverage, forecastPriceDefaults } from '@/lib/forecast-presentation';
-import { forecastSharePath, parseForecastShare, type SharedForecast } from '@/lib/forecast-share';
+import { forecastSharePath, parseForecastShare, type SharedForecast, type ForecastLinkSource } from '@/lib/forecast-share';
 
 type Neighborhood = {
   id: number;
@@ -83,18 +83,23 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
   const [loading, setLoading] = useState(false);
   const [shareLabel, setShareLabel] = useState('Share search');
   const restored = useRef(false);
+  const [entrySource, setEntrySource] = useState<ForecastLinkSource | 'direct'>('direct');
 
   useEffect(() => {
     if (compact || restored.current) return;
     restored.current = true;
     const shared = parseForecastShare(window.location.hash);
     if (!shared) return;
+    setEntrySource(shared.via);
     setSelectedIds(shared.ids);
     setMinPrice(String(shared.minPrice));
     setMaxPrice(String(shared.maxPrice));
     setSelectedBedrooms(shared.bedrooms);
     setMinBathroom(shared.minBathroom);
-    try { trackEvent('forecast_prefill_opened', { share_entry: shared.via }); } catch {}
+    try {
+      trackEvent('forecast_prefill_opened', { share_entry: shared.via });
+      if (shared.via === 'neighborhood') trackEvent('forecast_neighborhood_opened');
+    } catch {}
     // Do not run a forecast automatically: a recipient decides whether to
     // query the market. The public share does not serialize cached results.
   }, [compact]);
@@ -257,7 +262,8 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
       setLastCriteria(criteria);
       setHasForecast(true);
       try {
-        trackEvent('forecast_result_viewed', { tool: 'notification_forecaster' });
+        trackEvent('forecast_result_viewed', { tool: 'notification_forecaster', entry_source: entrySource });
+        if (entrySource === 'neighborhood') trackEvent('forecast_neighborhood_result_viewed');
       } catch {
         // Analytics should never interfere with showing the result.
       }
@@ -566,7 +572,7 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
         <div style={{ padding: '20px 24px' }}>
           <p style={{ marginBottom: '12px' }}>Want to know when the next match comes up?</p>
           <div className="forecaster-share-actions">
-            <TrackedAppStoreLink className="cta-button" placement="forecaster" label="Get FirstMover alerts" />
+            <TrackedAppStoreLink className="cta-button" placement={entrySource === 'neighborhood' ? 'forecaster_neighborhood' : 'forecaster'} label="Get FirstMover alerts" />
             <button type="button" className="forecaster-share-button" onClick={shareForecast}>
               <ShareNetwork size={16} aria-hidden="true" /> <span aria-live="polite">{shareLabel}</span>
             </button>

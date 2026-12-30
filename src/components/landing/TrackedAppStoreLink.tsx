@@ -5,7 +5,10 @@ import { trackEvent } from '@/lib/analytics';
 
 import { getAppStoreUrl, type AppStorePlacement } from '@/lib/app-store-links';
 export function recordAppStoreClick(placement: AppStorePlacement) {
-  try { trackEvent('app_store_click', { placement }); } catch { /* Never block navigation. */ }
+  try {
+    trackEvent('app_store_click', { placement });
+    if (placement === 'forecaster_neighborhood') trackEvent('forecast_neighborhood_app_store_click');
+  } catch { /* Never block navigation. */ }
 }
 
 type TrackedAppStoreLinkProps = {
