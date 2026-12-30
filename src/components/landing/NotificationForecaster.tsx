@@ -4,7 +4,7 @@ import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from '
 import { Check, MagnifyingGlass, ShareNetwork, X } from '@phosphor-icons/react';
 import neighborhoodData from '@/data/forecaster-neighborhoods.json';
 import { TrackedAppStoreLink } from '@/components/landing/TrackedAppStoreLink';
-import { trackEvent } from '@/lib/analytics';
+import { trackEvent, trackEventWhenReady } from '@/lib/analytics';
 import type { ForecastCriteria, ForecastResult } from '@/lib/forecast';
 import { formatCalendarDayAverage, forecastPriceDefaults } from '@/lib/forecast-presentation';
 import { forecastSharePath, parseForecastShare, type SharedForecast, type ForecastLinkSource } from '@/lib/forecast-share';
@@ -97,8 +97,8 @@ export function NotificationForecaster({ showAppStoreLink = false, compact = fal
     setSelectedBedrooms(shared.bedrooms);
     setMinBathroom(shared.minBathroom);
     try {
-      trackEvent('forecast_prefill_opened', { share_entry: shared.via });
-      if (shared.via === 'neighborhood') trackEvent('forecast_neighborhood_opened');
+      trackEventWhenReady('forecast_prefill_opened', { share_entry: shared.via });
+      if (shared.via === 'neighborhood') trackEventWhenReady('forecast_neighborhood_opened');
     } catch {}
     // Do not run a forecast automatically: a recipient decides whether to
     // query the market. The public share does not serialize cached results.
