@@ -1,0 +1,114 @@
+{
+  "topNeighborhoods": [
+    {
+      "area_name": "Astoria",
+      "listing_count": "371",
+      "median_rent": 3299.0
+    },
+    {
+      "area_name": "Bushwick",
+      "listing_count": "364",
+      "median_rent": 3600.0
+    },
+    {
+      "area_name": "Flatbush",
+      "listing_count": "337",
+      "median_rent": 3086.0
+    },
+    {
+      "area_name": "Williamsburg",
+      "listing_count": "318",
+      "median_rent": 4950.0
+    },
+    {
+      "area_name": "Crown Heights",
+      "listing_count": "288",
+      "median_rent": 3795.0
+    },
+    {
+      "area_name": "Upper West Side",
+      "listing_count": "243",
+      "median_rent": 4986.0
+    },
+    {
+      "area_name": "Hell's Kitchen",
+      "listing_count": "231",
+      "median_rent": 4950.0
+    },
+    {
+      "area_name": "Stuyvesant Heights",
+      "listing_count": "226",
+      "median_rent": 3297.0
+    },
+    {
+      "area_name": "Lenox Hill",
+      "listing_count": "200",
+      "median_rent": 5000.0
+    },
+    {
+      "area_name": "Financial District",
+      "listing_count": "196",
+      "median_rent": 5134.5
+    },
+    {
+      "area_name": "Yorkville",
+      "listing_count": "195",
+      "median_rent": 4250.0
+    },
+    {
+      "area_name": "Hunters Point",
+      "listing_count": "193",
+      "median_rent": 4976.0
+    },
+    {
+      "area_name": "Bedford-Stuyvesant",
+      "listing_count": "186",
+      "median_rent": 3632.0
+    },
+    {
+      "area_name": "East Village",
+      "listing_count": "183",
+      "median_rent": 4695.0
+    },
+    {
+      "area_name": "Greenpoint",
+      "listing_count": "152",
+      "median_rent": 4852.0
+    },
+    {
+      "area_name": "Mott Haven",
+      "listing_count": "152",
+      "median_rent": 3220.0
+    },
+    {
+      "area_name": "Downtown Brooklyn",
+      "listing_count": "148",
+      "median_rent": 4502.5
+    },
+    {
+      "area_name": "Gowanus",
+      "listing_count": "141",
+      "median_rent": 4400.0
+    },
+    {
+      "area_name": "Lincoln Square",
+      "listing_count": "136",
+      "median_rent": 6202.5
+    },
+    {
+      "area_name": "Murray Hill",
+      "listing_count": "133",
+      "median_rent": 4725.0
+    }
+  ],
+  "neighborhoodChanges": [],
+  "monthlyTrends": [
+    {
+      "month": "2026-12-01T00:00:00.000Z",
+      "listing_count": "9242",
+      "median_rent": 3825.0
+    }
+  ],
+  "monthlyTrendsWithBedrooms": {},
+  "geoData": []
+}
