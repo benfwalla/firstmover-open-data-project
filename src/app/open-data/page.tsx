@@ -77,7 +77,7 @@ const COLUMNS = [
   { name: 'months_free', desc: 'Free months offered' },
   { name: 'price', desc: 'Monthly asking rent' },
   { name: 'net_effective_price', desc: 'Net effective rent after concessions' },
-  { name: 'no_fee', desc: 'Whether there is no broker fee' },
+  { name: 'no_fee', desc: 'Legacy StreetEasy no-fee flag. The designation was retired in June 2025; false or blank does not establish that a renter owes a fee.' },
   { name: 'source_group', desc: 'Listing source/brokerage' },
   { name: 'source_type', desc: 'Source type (e.g. PARTNER)' },
   { name: 'has_videos', desc: 'Whether the listing has video' },
